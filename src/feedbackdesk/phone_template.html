@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The broken app</title>
+<meta name="description" content="A phone app that breaks the way real customers of six no-code tools describe. Find the faults, then spend one sprint fixing it.">
+<style>
+:root{--ink:#1b2240;--soft:#56607c;--canvas:#dfe6f3;--dot:#b9c5de;--card:#fff;--line:#c6cfe2;--fault:#cf3526;--heal:#13744f;--ticket:#ffd84d;--app:#3350c9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--canvas) radial-gradient(var(--dot) 1.4px,transparent 1.6px) 0 0/22px 22px;font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",sans-serif}
+h1,h2,h3,.big{font-family:"Arial Rounded MT Bold","SF Pro Rounded",ui-rounded,"Segoe UI",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 24px 60px}
+header{max-width:760px;margin-bottom:26px}
+h1{font-size:clamp(38px,6.4vw,72px);margin:0 0 12px}
+header p{font-size:18px;margin:0;max-width:60ch}
+.bench{display:grid;grid-template-columns:372px minmax(0,1fr);gap:36px;align-items:start}
+.left{position:sticky;top:16px}
+/* phone */
+.phone{background:var(--ink);border-radius:42px;padding:12px;box-shadow:0 18px 40px -18px #1b224099}
+.screen{background:#f6f8fd;border-radius:31px;height:min(720px,calc(100vh - 90px));min-height:540px;overflow:auto;overflow-x:hidden;position:relative;font-size:14px;scrollbar-width:none}
+.bar{position:sticky;top:0;z-index:3;background:var(--app);color:#fff;padding:12px 14px 10px;border-radius:31px 31px 0 0}
+.bar h2{font-size:20px;margin:0}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px}
+.langs{display:flex;gap:4px}
+.langs button{background:#ffffff26;border:0;color:#fff;border-radius:7px;padding:4px 9px;min-height:30px;font-size:13px}
+.langs button[aria-pressed=true]{background:#fff;color:var(--app);font-weight:700}
+.chip{border:1px solid #ffffff90;background:none;color:#fff;border-radius:99px;padding:4px 12px;min-height:32px;font-size:13px}
+.body{padding:10px 12px 26px}
+.sec{font-size:17px;margin:18px 2px 6px}
+.b{position:relative;background:#fff;border:1.5px solid #dbe2f0;border-radius:12px;padding:9px 11px;margin:7px 0;transition:border-color .2s,background .3s}
+.b label,.b .lab{display:block;font-size:12px;color:var(--soft);margin-bottom:4px}
+.b .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.b input,.b select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:36px;background:#fff}
+.act{border:1px solid var(--app);background:#fff;color:var(--app);border-radius:9px;padding:6px 12px;min-height:36px;font-weight:600;font-size:13.5px}
+.act.main{background:var(--app);color:#fff;width:100%;min-height:42px}
+.out{font-size:13px;margin-top:6px;min-height:19px}
+.bad{color:var(--fault);font-weight:600}.good{color:var(--heal);font-weight:600}
+.found{border:1.5px dashed var(--fault);background:#fff6f4}
+.fixed{border:1.5px solid var(--heal);background:#f3fbf7}
+.bar .slot{border-radius:9px;border:1.5px solid transparent;padding:3px 5px;margin:0 -5px}
+.bar .found{background:#7d2436;border-color:#ffb4aa}.bar .fixed{background:#0f5c4a;border-color:#8fe3c0}
+.plaster{position:absolute;top:-8px;right:12px;width:44px;height:17px;background:#ffd9a8;border-radius:9px;transform:rotate(-9deg);border:1px solid #d79f5b;display:none;pointer-events:none}
+.plaster::after{content:"";position:absolute;inset:3px 13px;background:#fff3df radial-gradient(#c98f4a 1px,transparent 1.3px) 0 0/5px 5px;border-radius:3px}
+.fixed>.plaster{display:block;animation:stick .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stick{from{transform:translateY(-26px) rotate(22deg) scale(1.5);opacity:0}}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days button{border:1px solid var(--line);background:#fff;border-radius:8px;min-height:44px;padding:2px;font-size:12px;line-height:1.2}
+.days b{display:block;font-size:15px}
+.days button.on{background:var(--app);color:#fff;border-color:var(--app)}
+.days button.asked{border:2px dashed var(--fault)}
+.pic{width:64px;height:48px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;background:#eef1f8;overflow:hidden;font-size:11px;color:var(--soft)}
+.wide{white-space:nowrap;width:560px;text-align:right;padding-right:16px}
+.b.over{overflow:hidden}
+.visits{list-style:none;margin:6px 0 0;padding:0}
+.visits li{display:flex;justify-content:space-between;gap:8px;padding:6px 2px;border-top:1px solid #e4e9f4}
+.visits li:first-child{border:0}
+.st{font-size:12px;border-radius:99px;padding:1px 9px;background:#e6ebf7;white-space:nowrap}
+.st.open{background:#ffe9b0}
+.sheet{font:12px/1.5 ui-monospace,Consolas,monospace;background:#f3f5fb;border-radius:7px;padding:6px 8px;margin-top:6px;white-space:pre;overflow:auto}
+.sheet .bad{background:#ffe1dc}
+.crash{position:absolute;inset:0;z-index:5;background:#fff;border-radius:31px;display:grid;place-content:center;text-align:center;padding:26px;gap:10px}
+.crash code{color:var(--fault);font-size:12.5px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--app);border-radius:50%;animation:turn .8s linear infinite;vertical-align:-2px}
+@keyframes turn{to{transform:rotate(1turn)}}
+.tally{margin:10px 6px 0;font-size:14.5px;text-align:center}
+/* board */
+.sprint{background:var(--ink);color:#fff;border-radius:20px;padding:18px 20px;position:sticky;top:16px;z-index:4}
+.sprint .line{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.big{font-size:38px;margin:0 0 4px}
+.sprint p:not(.big){margin:2px 0 0;color:#c9d2ea;font-size:14.5px}
+.pts{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;margin:14px 0 12px}
+.pts i{height:20px;border-radius:4px;background:#ffffff1f}
+.pts i.on{background:var(--ticket)}.pts i.first{margin-left:3px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{border:1.5px solid #ffffff80;background:none;color:#fff;border-radius:10px;padding:8px 14px;min-height:42px;font-weight:600}
+.btns .go{background:var(--ticket);border-color:var(--ticket);color:var(--ink)}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none}
+.t{background:var(--card);border:1.5px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
+.t.found{background:#fff}
+.t.in{background:var(--ticket);border:1.5px solid #b98f00}
+.t .open{all:unset;cursor:pointer;padding:12px 14px 6px;flex:1;border-radius:14px}
+.t .open:focus-visible{outline:3px solid var(--ink)}
+.t h3{font-size:17px;margin:0 0 6px;line-height:1.15}
+.t .open:hover h3{text-decoration:underline}
+.t small{font-size:13.5px;color:var(--soft);display:block}.t.in small{color:#4a3f10}
+.t .foot{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 10px 14px;gap:8px}
+.pips{display:flex;gap:3px;align-items:center;font-size:13.5px}
+.t .fix{border:0;border-radius:9px;background:var(--ink);color:#fff;padding:7px 14px;min-height:38px;font-weight:600}
+.t.in .fix{background:#fff;color:var(--ink)}
+.t .fix[aria-disabled=true]{background:#e3e8f3;color:#5a6480;cursor:not-allowed}
+dialog{border:0;border-radius:20px;padding:0;max-width:680px;width:calc(100vw - 28px);max-height:86vh;color:var(--ink);box-shadow:0 30px 80px -20px #000a}
+dialog::backdrop{background:#1b2240a6}
+.d{padding:24px 26px}
+.d h2{font-size:29px;margin:0 44px 8px 0}
+.d h3{font-size:16.5px;margin:20px 0 6px;letter-spacing:0}
+.d ul{margin:0;padding-left:19px}.d li{margin:5px 0}
+.said{list-style:none;padding:0!important}
+.said li{border-left:0;background:#f0f3fa;border-radius:4px 14px 14px 14px;padding:9px 13px;margin:7px 0;overflow-wrap:anywhere}
+.said a{color:inherit}.said span{font-size:13px;color:var(--soft);display:block}
+.x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#e9edf6;font-size:19px}
+.step{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.step button{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:20px}
+.how{margin-top:56px;background:var(--card);border-radius:22px;padding:28px 30px;display:grid;grid-template-columns:1.15fr 1fr;gap:36px}
+.how h2{font-size:28px;margin:0 0 10px}.how p{margin:0 0 12px;max-width:58ch}
+.who{display:grid;gap:7px;align-content:start}
+.who div{display:grid;grid-template-columns:148px 1fr;gap:10px;align-items:center;font-size:14.5px}
+.who i{display:inline-block;height:20px;border-radius:0 4px 4px 0;background:#aeb8cc;vertical-align:middle;margin-right:8px}
+.who .me i{background:var(--fault)}.who .me{font-weight:700}
+.how a{color:var(--app)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){
+ .wrap{padding:24px 14px 120px}.bench{grid-template-columns:minmax(0,1fr);gap:20px}.left{position:static;max-width:400px;margin:0 auto;width:100%}
+ .screen{height:600px}
+ .right{display:contents}
+ .sprint{position:fixed;left:8px;right:8px;top:auto;bottom:8px;padding:10px 14px;border-radius:16px;z-index:9}
+ .big{font-size:19px;margin:0}.sprint .line{flex-wrap:nowrap;align-items:center;gap:8px}.sprint p:not(.big){font-size:12.5px;line-height:1.25}.pts{margin:8px 0 2px}.pts i{height:9px}.btns{flex-wrap:nowrap}.btns button{min-height:42px;padding:4px 9px;font-size:13px;line-height:1.1}
+ .how{grid-template-columns:minmax(0,1fr);padding:22px 18px}
+}
+@media(max-width:900px){.sprint .hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.spin{border-top-color:var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>This app is broken. Fix it in one sprint.</h1>
+<p id="lead"></p>
+</header>
+<main class="bench">
+<section class="left" aria-label="The broken phone app">
+<div class="phone"><div class="screen" id="screen"></div></div>
+<p class="tally" id="tally" aria-live="polite"></p>
+</section>
+<section class="right" aria-label="Sprint board">
+<div class="sprint">
+<div class="line"><div><p class="big" id="left"></p><p id="cleared"></p></div>
+<div class="btns"><button class="go" id="planner">Planner's sprint</button><button id="clear">Start again</button></div></div>
+<div class="pts" id="pts" aria-hidden="true"></div>
+<p class="hint" id="verdict" aria-live="polite"></p>
+</div>
+<ul class="tickets" id="tickets"></ul>
+</section>
+</main>
+<section class="how">
+<div>
+<h2>Whose complaints are these?</h2>
+<p id="how1"></p>
+<p>The rest is staff, testers and people who write the code. Counting them would rank the team's to-do list, not what customers need.</p>
+<p>A problem's value is the share of customers who report it, times the share of those reports still not fixed after <span id="days"></span> days. The planner picks the set worth the most that fits the sprint. Effort points are guesses: open a ticket to change one.</p>
+<p><a href="https://github.com/harshpaswanpro/no-code-feedback-desk">Code, data and limits on GitHub</a>. The phone app is invented. The complaints are public GitHub reports on Appsmith, Baserow, Budibase, NocoBase, NocoDB and ToolJet. An independent project, not connected to them or to any other no-code company.</p>
+</div>
+<div class="who" id="who"></div>
+</section>
+</div>
+<dialog id="dlg" aria-labelledby="dname"></dialog>
+<script>
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s),P=Object.fromEntries(D.problems.map(p=>[p.key,p]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pct=v=>Math.round(v*100)+'%';
+const total=D.problems.reduce((s,p)=>s+p.unmet,0),SIZES=[1,2,3,5,8,13];
+const fixed=new Set(),found=new Set();let planned=false,timers={};
+const spent=()=>[...fixed].reduce((s,k)=>s+P[k].effort,0),worth=set=>[...set].reduce((s,k)=>s+P[k].unmet,0)/total;
+
+/* ---- the planner: same rule as rank.py ---- */
+function plan(){
+  const n=D.points,best=Array(n+1).fill(0),took=[],list=D.problems;
+  list.forEach((p,i)=>{took[i]=Array(n+1).fill(false);
+    for(let c=n;c>=p.effort;c--)if(best[c-p.effort]+p.unmet>best[c]){best[c]=best[c-p.effort]+p.unmet;took[i][c]=true}});
+  const out=new Set();let c=n;
+  for(let i=list.length-1;i>=0;i--)if(took[i][c]){out.add(list[i].key);c-=list[i].effort}
+  return out;
+}
+
+/* ---- the phone app ---- */
+const WORDS={
+ en:['Site visit','Customer','Visit date','Photo','Note','Send form','Visits'],
+ hi:['साइट विज़िट','ग्राहक','विज़िट की तारीख','फ़ोटो','नोट','फ़ॉर्म भेजें','विज़िट सूची'],
+ ar:['زيارة الموقع','العميل','تاريخ الزيارة','صورة','ملاحظة','إرسال النموذج','الزيارات'],
+ fr:['Visite de contrôle','Société','Date prévue','Photo jointe à la fiche','Détail','Envoyer à l’équipe','Visites terminées']};
+const LANG={en:'English',hi:'हिन्दी',ar:'العربية',fr:'Français'};
+const START=()=>({lang:'en',who:'',upd:'',cust:'',day:0,photo:'',note:'',noteOut:'',paste:'',send:'',draft:'',filter:false,load:'',imp:'',exp:'',alert:'',crash:false,extra:[]});
+let ui=START();
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const VISITS=[['Asha Traders','open'],['Lotus Clinic','done'],['Metro Depot','open'],['Hill School','done']];
+const w=i=>{const s=WORDS[ui.lang][i];return fixed.has('typing')||ui.lang==='en'?s:s.replace(/[^\x00-\x7f]/g,ui.lang==='fr'?'\ufffd':'□')};
+const ok=k=>fixed.has(k),out=(html,bad)=>`<div class="out ${bad?'bad':'good'}">${html}</div>`;
+const act=(k,a,t,main)=>`<button class="act${main?' main':''}" data-k="${k}" data-a="${a}">${t}</button>`;
+const SITE='<svg viewBox="0 0 64 48" width="64" height="48" aria-label="Photo of a building site"><path fill="#9fc6ee" d="M0 0h64v48H0z"/><path fill="#d9b382" d="M0 38h64v10H0z"/><path fill="#5b6680" d="M10 16h20v22H10z"/><path fill="#ffd84d" d="M14 20h4v5h-4zm8 0h4v5h-4zm-8 9h4v5h-4zm8 0h4v5h-4zM44 6h3v32h-3zM34 8h24v3H34z"/><path stroke="#1b2240" d="M55 11v12"/></svg>';
+const BLOCK={
+ links:()=>`<label for="cust">${w(1)}</label><select id="cust" data-k="links" data-a="cust"><option value="">Choose…</option>${VISITS.map(v=>`<option ${ui.cust===v[0]?'selected':''} value="${v[0]}">${v[0]}</option>`).join('')}</select>`+(ui.cust?out(ok('links')?'Linked: '+ui.cust:'Linked: [object Object]',!ok('links')):''),
+ dates:()=>{const real=ui.day?(ok('dates')?ui.day:ui.day-1):0;return `<div class="lab">${w(2)}</div><div class="days">${DAYS.map((d,i)=>{const n=i+10;return `<button data-k="dates" data-a="day" data-v="${n}" class="${real===n?'on':''}${ui.day===n&&real!==n?' asked':''}" aria-pressed="${real===n}">${d}<b>${n}</b></button>`}).join('')}</div>`+(ui.day?out(real===ui.day?`Saved: ${real} March`:`You tapped ${ui.day}. Saved: ${real} March`,real!==ui.day):'')},
+ files:()=>`<div class="lab">${w(3)}</div><div class="row"><div class="pic">${ui.photo?(ok('files')?SITE:'<span class="bad">✕ image</span>'):'empty'}</div>${act('files','photo','Add photo')}</div>`+(ui.photo?out(ok('files')?'Uploaded, opens for everyone':'Uploaded. Cannot be opened',!ok('files')):''),
+ undo:()=>`<label for="note">${w(4)}</label><input id="note" data-k="undo" data-a="note" autocomplete="off" placeholder="Type something" value="${esc(ui.note)}">`+(ui.noteOut?out(ui.noteOut,!ok('undo')):''),
+ copies:()=>`<div class="lab">Refund, copied from a sheet: <bdi dir="ltr">−1,250</bdi></div><div class="row">${act('copies','paste','Paste')}<b dir="ltr">${ui.paste}</b></div>`+(ui.paste?out(ok('copies')?'Same as the sheet':'The minus sign is gone',!ok('copies')):''),
+ silent:()=>`<div class="row">${act('silent','draft','Save draft')}<span>${ui.draft}</span></div>`,
+ conditions:()=>act('conditions','send',w(5),true)+(ui.send?out(ui.send,!ok('conditions')):''),
+ phones:()=>`<div class="lab">Contact</div>`+(ok('phones')?act('phones','call','Call the site office',true):`<button class="act wide" data-k="phones" data-a="call">Call the site office</button>`)+(ui.call?out(ok('phones')?'Calling…':'The button runs off the screen',!ok('phones')):''),
+ filters:()=>{let rows=[...VISITS,...ui.extra];if(ui.filter)rows=ok('filters')?rows.filter(r=>r[1]==='open'):rows.filter((r,i)=>i!==2);
+   return `<div class="row"><button class="act" data-k="filters" data-a="filter" aria-pressed="${ui.filter}">${ui.filter?'✓ ':''}Open only</button></div><ul class="visits">${rows.map(r=>`<li><span>${r[0]}</span><span class="st ${r[1]}">${r[1]}</span></li>`).join('')}</ul>`+(ui.filter?out(ok('filters')?'Every open visit, nothing else':'Done visits still show. Metro Depot is missing',!ok('filters')):'')},
+ permissions:()=>ok('permissions')?`<span class="good">Other teams' records are hidden from you</span>`:`<button class="act" data-k="permissions" data-a="peek">Salary review: Meera</button>`+(ui.peek?out('You are a field worker. You should not see this',true):''),
+ speed:()=>`<div class="row">${act('speed','load','Load all 50,000')}<span>${ui.load}</span></div>`,
+ imports:()=>`<div class="row">${act('imports','imp','Import 6 rows')}</div>`+(ui.imp?out(ok('imports')?'6 of 6 rows came in':'2 rows came in. No word about the other 4',!ok('imports')):''),
+ exports:()=>`<div class="row">${act('exports','exp','Export 4 rows')}</div>`+(ui.exp?`<div class="sheet">${(ok('exports')?VISITS:[0,1,1,3].map(i=>VISITS[i])).map((v,i)=>i===2&&!ok('exports')?`<span class="bad">${v.join(',')}</span>`:v.join(',')).join('\n')}</div>`+out(ok('exports')?'File matches the screen':'One row twice, one row missing',!ok('exports')):''),
+ alerts:()=>`<div class="row">${act('alerts','alert','Tell the manager')}<span>${ui.alert}</span></div>`,
+};
+const slot=(k,cls='b')=>`<div class="${cls}${k==='phones'?' over':''} ${ok(k)?'fixed':found.has(k)?'found':''}" data-b="${k}">${BLOCK[k]()}<i class="plaster"></i></div>`;
+const inBar=(k,html)=>`<div class="slot ${ok(k)?'fixed':found.has(k)?'found':''}">${html}</div>`;
+function phone(){
+  const s=$('#screen'),a=document.activeElement,keep=a&&s.contains(a)?[a.id,a.dataset.k,a.dataset.a,a.dataset.v,a.selectionStart]:null,y=s.scrollTop;
+  const rtl=ui.lang==='ar'&&ok('typing');
+  s.innerHTML=`<div class="bar"><div class="toprow"><h2 ${rtl?'dir="rtl"':''}>${w(0)}</h2>${inBar('signin',`<button class="chip" data-k="signin" data-a="sign">${ui.who||'Sign in'}</button>`)}</div>
+  <div style="margin-top:7px">${inBar('typing',`<div class="langs">${Object.keys(LANG).map(l=>`<button data-k="typing" data-a="lang" data-v="${l}" lang="${l}" aria-pressed="${ui.lang===l}">${LANG[l]}</button>`).join('')}</div>`)}</div>
+  <div style="margin-top:8px">${inBar('updates',`<div class="toprow"><span>${ui.upd||'Version 3.1 is ready'}</span><button class="chip" data-k="updates" data-a="upd">Update</button></div>`)}</div></div>
+  <div class="body" ${rtl?'dir="rtl"':''}>${['links','dates','files','undo','copies','silent','conditions'].map(k=>slot(k)).join('')}
+  <h2 class="sec">${w(6)}</h2>${['filters','permissions','speed','imports','exports','alerts','phones'].map(k=>slot(k)).join('')}</div>
+  ${ui.crash?'<div class="crash"><p class="big">:(</p><code>Cannot read properties of undefined</code><p>The update broke the app. Rolling back…</p></div>':''}`;
+  s.scrollTop=y;
+  if(keep){const q=keep[0]?'#'+keep[0]:`[data-k="${keep[1]}"][data-a="${keep[2]}"]${keep[3]?`[data-v="${keep[3]}"]`:''}`,el=s.querySelector(q);if(el){el.focus({preventScroll:true});if(keep[4]!=null&&el.setSelectionRange)el.setSelectionRange(keep[4],keep[4])}}
+  $('#tally').textContent=fixed.size?`${fixed.size} healed, ${17-fixed.size} still broken.`:found.size===17?'You found all 17 faults.':found.size?`${found.size} of 17 faults found. Keep tapping.`:'Tap and scroll the app. 17 things are wrong with it.';
+}
+const later=(k,ms,f)=>{clearTimeout(timers[k]);timers[k]=setTimeout(()=>{f();phone()},ms)};
+function hit(k){if(!ok(k)&&!found.has(k)){found.add(k);tickets()}}
+const DO={
+ lang(v){ui.lang=v;if(v!=='en')hit('typing')},
+ sign(){if(ok('signin')){ui.who=ui.who==='Hi, Meera'?'':'Hi, Meera';return}ui.who='Signing in…';later('signin',900,()=>{if(ok('signin')){ui.who='Hi, Meera';return}ui.who='Unauthorized';hit('signin');later('signin',1800,()=>{ui.who=''})})},
+ upd(){if(ok('updates')){ui.upd='Updated. Nothing broke';return}ui.crash=true;hit('updates');later('updates',2400,()=>{ui.crash=false;ui.upd='Back on version 3.0'})},
+ cust(v){ui.cust=v;if(v)hit('links')},
+ day(v){ui.day=+v;hit('dates')},
+ photo(){ui.photo='x';hit('files')},
+ note(v){ui.note=v;ui.noteOut=ok('undo')&&v?'Kept':'';if(!ok('undo')&&v)later('undo',1500,()=>{if(ok('undo'))return;ui.note='';ui.noteOut='Your note is gone';hit('undo')})},
+ paste(){ui.paste=ok('copies')?'−1,250':'1,250';hit('copies')},
+ draft(){const real=ok('silent');ui.draft='<b class="good">Saved ✓</b>';if(real){if(!ui.extra.length)ui.extra.push(['Your draft','open']);ui.draft='<b class="good">Saved ✓ and in the list below</b>'}else later('silent',1100,()=>{if(ok('silent'))return;ui.draft='<b class="bad">“Saved”, but it is not in the list</b>';hit('silent')})},
+ send(){ui.send=ok('conditions')?'Sent':'“Reason for delay” is required. Where is that field?';hit('conditions')},
+ call(){ui.call=true;hit('phones')},
+ filter(){ui.filter=!ui.filter;if(ui.filter)hit('filters')},
+ peek(){ui.peek=true;hit('permissions')},
+ load(){if(ok('speed')){ui.load='<b class="good">Loaded in 1 second</b>';return}ui.load='<span class="spin"></span> Loading…';later('speed',2600,()=>{if(ok('speed')){ui.load='';return}ui.load='<b class="bad">Timed out at 9,214</b>';hit('speed')})},
+ imp(){ui.imp='x';hit('imports')},
+ exp(){ui.exp='x';hit('exports')},
+ alert(){ui.alert='Sent';later('alerts',1000,()=>{ui.alert=ok('alerts')?'<b class="good">Seen by the manager</b>':'<b class="bad">The manager got nothing</b>';hit('alerts')})},
+};
+$('#screen').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b){DO[b.dataset.a](b.dataset.v);phone()}});
+$('#screen').addEventListener('change',e=>{if(e.target.dataset.a==='cust'){DO.cust(e.target.value);phone()}});
+$('#screen').addEventListener('input',e=>{if(e.target.dataset.a==='note'){DO.note(e.target.value);phone()}});
+
+/* ---- the sprint board ---- */
+function board(){
+  const left=D.points-spent(),mine=worth(fixed),best=plan(),top=worth(best);
+  $('#left').textContent=`${left} of ${D.points} points left`;
+  $('#cleared').textContent=`Your sprint clears ${pct(mine)} of the unmet need`;
+  const cells=[];[...fixed].forEach(k=>{for(let i=0;i<P[k].effort;i++)cells.push(`<i class="on${i===0&&cells.length?' first':''}"></i>`)});
+  while(cells.length<D.points)cells.push('<i></i>');
+  $('#pts').style.setProperty('--n',D.points);$('#pts').innerHTML=cells.join('');
+  const same=best.size===fixed.size&&[...best].every(k=>fixed.has(k));
+  $('#verdict').textContent=!fixed.size?'Pick what to fix. The phone heals as you go.':same?`This is the planner's sprint: no other set of fixes clears more.`:left<3||planned?`The planner's sprint clears ${pct(top)}. ${mine>top-.005?'Yours is just as good.':'Yours clears '+pct(mine)+'.'}`:'The phone heals as you go.';
+}
+function tickets(){
+  const a=document.activeElement,mark=a?.dataset?.t?[a.dataset.t,a.className]:null,left=D.points-spent();
+  $('#tickets').innerHTML=[...D.problems].sort((x,y)=>y.people-x.people).map(p=>{const on=fixed.has(p.key),no=!on&&p.effort>left;
+    return `<li class="t ${on?'in':found.has(p.key)?'found':''}"><button class="open" data-t="${p.key}"><h3>${esc(p.name)}</h3><small>${p.people} customers, ${p.products} products</small><small>${pct(p.waiting)} of reports not fixed in ${D.days} days</small></button>
+    <div class="foot"><span class="pips">${p.effort} points</span><button class="fix" data-t="${p.key}" aria-pressed="${on}" aria-disabled="${no}" aria-label="${on?'Take out':'Fix'}: ${esc(p.name)}">${on?'Take out':no?'No room':'Fix it'}</button></div></li>`}).join('');
+  if(mark)$('#tickets').querySelector(`.${mark[1].split(' ')[0]}[data-t="${mark[0]}"]`)?.focus({preventScroll:true});
+}
+function wipe(k){clearTimeout(timers[k]);const s=START(),m={links:['cust'],dates:['day'],files:['photo'],undo:['note','noteOut'],copies:['paste'],silent:['draft','extra'],conditions:['send'],phones:['call'],permissions:['peek'],speed:['load'],imports:['imp'],exports:['exp'],alerts:['alert'],signin:['who'],updates:['upd','crash']}[k]||[];m.forEach(x=>ui[x]=s[x])}
+/* after a fix, replay the same tap so the healed result shows at once */
+const REPLAY={typing:()=>{if(ui.lang==='en')ui.lang='hi'},signin:()=>DO.sign(),updates:()=>DO.upd(),links:()=>DO.cust('Asha Traders'),dates:()=>DO.day(14),files:()=>DO.photo(),undo:()=>{ui.note='Gate is locked';ui.noteOut='Kept'},copies:()=>DO.paste(),silent:()=>DO.draft(),conditions:()=>DO.send(),phones:()=>{},filters:()=>{ui.filter=true},permissions:()=>{},speed:()=>DO.load(),imports:()=>DO.imp(),exports:()=>DO.exp(),alerts:()=>DO.alert()};
+const all=()=>{phone();board();tickets()};
+function toggle(k,show=true){
+  if(fixed.has(k)){fixed.delete(k);wipe(k);all();return}
+  if(P[k].effort>D.points-spent())return;
+  wipe(k);fixed.add(k);REPLAY[k]();all();
+  if(show){const s=$('#screen'),b=s.querySelector(`[data-b="${k}"]`);s.scrollTo({top:b?Math.max(0,b.offsetTop-210):0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+}
+$('#tickets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.contains('fix')?toggle(b.dataset.t):story(b.dataset.t)});
+$('#planner').onclick=()=>{planned=true;[...fixed].forEach(k=>{fixed.delete(k);wipe(k)});plan().forEach(k=>toggle(k,false));$('#screen').scrollTop=0};
+$('#clear').onclick=()=>{Object.values(timers).forEach(clearTimeout);fixed.clear();found.clear();planned=false;ui=START();all();$('#screen').scrollTop=0};
+
+/* ---- one ticket, opened ---- */
+const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function story(k){
+  const p=P[k],d=$('#dlg');
+  d.innerHTML=`<div class="d"><button class="x" aria-label="Close">✕</button><h2 id="dname">${esc(p.name)}</h2>
+  <p>${esc(p.story)}</p>
+  <h3>What customers wrote</h3><ul class="said">${p.said.map(s=>`<li><a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[1])}</a><span>${esc(s[0])}, ${s[3]?`not fixed in ${D.days} days`:`fixed within ${D.days} days, or a repeat`}</span></li>`).join('')}</ul>
+  <h3>Done when</h3>${list(p.acceptance)}<h3>Edge cases to test</h3>${list(p.edge_cases)}<h3>How we will know it worked</h3><p style="margin:0">${esc(p.measure)}</p>
+  <h3>Effort</h3><div class="step"><button data-s="-1" aria-label="Fewer points">−</button><b id="eff">${p.effort} points</b><button data-s="1" aria-label="More points">+</button><span>A guess. The planner uses your number.</span></div>
+  <p>Across 2,000 repeats with other guesses and other customers, this made the sprint ${pct(p.sure)} of the time.</p></div>`;
+  d.onclick=e=>{if(e.target===d||e.target.closest('.x'))return d.close();
+    const s=e.target.closest('[data-s]');if(!s)return;const i=SIZES.indexOf(p.effort)+ +s.dataset.s;if(i<0||i>=SIZES.length)return;
+    p.effort=SIZES[i];if(fixed.has(k)&&spent()>D.points){fixed.delete(k);wipe(k)}$('#eff').textContent=p.effort+' points';all()};
+  d.showModal();d.scrollTop=0;
+}
+
+const F=D.funnel,year=Object.values(F).reduce((a,b)=>a+b,0),max=Math.max(...Object.values(F));
+$('#lead').textContent=`Every fault here is one that customers of six real no-code tools reported this year. Tap the phone to find them. Then choose what to fix with ${D.points} points of work.`;
+$('#how1').innerHTML=`Six no-code tools received ${year.toLocaleString('en-IN')} public reports in a year. Only <b>${F.customer.toLocaleString('en-IN')}</b> look like they came from customers.`;
+$('#days').textContent=D.days;
+$('#who').innerHTML=Object.entries(F).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="${k==='customer'?'me':''}"><span>${k[0].toUpperCase()+k.slice(1)}</span><span><i style="width:${Math.max(2,v/max*70)}%"></i>${v}</span></div>`).join('');
+all();
+</script>
+</body>
+</html>
