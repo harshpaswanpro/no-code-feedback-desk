@@ -1,0 +1,96 @@
+# Everything that is a choice, not a fact. Change a value and run `feedbackdesk run` again.
+
+products:
+  Appsmith: appsmithorg/appsmith
+  ToolJet: ToolJet/ToolJet
+  Budibase: Budibase/budibase
+  NocoDB: nocodb/nocodb
+  Baserow: baserow/baserow
+  NocoBase: nocobase/nocobase
+
+window:
+  start: 2025-11-22        # one year of feedback is ranked
+  end: 2026-11-21          # a month before the data was collected, so every report had 30 days to be fixed
+
+# Whose voice counts as a customer's. GitHub hides many staff memberships, so its own "user" tag is not enough.
+customer:
+  links: [none, first_time_contributor, first_timer]   # has never contributed code to the product
+  most_reports_a_month: 3                               # above this pace the writer is testing, not using
+  internal_titles: '^\W*(task|epic|story|chore|draft|\d+/\d+|qa|test|cypress|automate|jira|spike|poc)\b|\bcypress\b|\bdata-cy\b|\btest cases?\b'
+
+waiting_days: 30           # a problem still open after this many days counts as unmet
+sprint_points: 21          # what one team can finish in a two-week sprint
+runs: 2000                 # how often the ranking is repeated with resampled customers and other effort guesses
+seed: 7
+
+# `look_for` only suggests reports. Each one was then read, and data/review.csv says which really describe the problem.
+# `effort` is a guess in story points. Replace it with the engineering team's own estimate.
+problems:
+  silent:
+    name: It says it worked, but it didn't
+    effort: 5
+    look_for: 'silent|success(ful)?.{0,12} message|message.{0,12}success|HTTP 200|answers 200|without (any )?(error|warning|notice)|no error (shown|message|logged)|reports? success|no (response|reaction|effect)|nothing happens|not take effect|(not|n.t) (be )?(sav(e|ed|ing)|persist)|ineffective|没反应|不生效|未保存'
+  conditions:
+    name: Hidden fields break the form
+    effort: 3
+    look_for: '(hidden|visib|condition|show on).*(form|field|required|submit)|(form|field|required|submit).*(hidden|visib|condition)|\brequired\b.*(field|valid|form|\*)|this field is required'
+  files:
+    name: Files that won't upload or open
+    effort: 5
+    look_for: 'attachment|upload|\bfiles?\b.*(open|preview|download|display|not)|thumbnail|(image|photo|pdf|audio|video|mp3).*(preview|show|display|load|play|download|open)|camera|\bblob\b|\bdownload.*(file|bug|image)|附件|上传'
+  dates:
+    name: Dates that come out wrong
+    effort: 3
+    look_for: 'time ?zone|\butc\b|date.*(wrong|shift|swap|offset|incorrect|different|format|invalid|fail)|(wrong|incorrect|invalid|shift|swap).*date|\b(1|one) day\b|valid date|day off|时区|日期'
+  imports:
+    name: Imports that drop or refuse rows
+    effort: 5
+    look_for: '\bimport(s|ing|ed)?\b.*(csv|excel|xlsx|json|row|table|data|file|record|airtable|column|field)|(csv|excel|xlsx|airtable|row|record|data|file)s?\b.*\bimport|upload.*(excel|csv)|导入'
+  exports:
+    name: Exports that fail or miss rows
+    effort: 3
+    look_for: '\bexport(s|ing|ed)?\b|csv.*download|download.*csv|导出'
+  copies:
+    name: Copy and paste that loses data
+    effort: 3
+    look_for: 'duplicat(e|es|ed|ing)\b|\b(copy|copies|copying|copied|clone|cloning|paste|pasting|pasted)\b|复制'
+  permissions:
+    name: People see too much, or too little
+    effort: 8
+    look_for: 'permission|\broles?\b|restrict|own (row|record)|\b(viewer|editor|commenter)s?\b.*(can|cannot|see|edit|not)|(row|field|column|view|record).level|forbidden|unauthori[sz]ed|权限'
+  links:
+    name: Linked fields that don't save or show
+    effort: 8
+    look_for: '\blinking\b|\blink(ed|s)?\b.*(field|record|row|table|column|to)|look ?up|roll ?up|relation|association|foreign key|many.to.many|m2m|sub-?table|关联|关系'
+  filters:
+    name: Filters that miss or ignore records
+    effort: 5
+    look_for: 'filter|筛选|\bsearch.*(not|fail|wrong|miss|slow|doesn|few|accent)|find.*record|group(ed)?[ -]by'
+  updates:
+    name: An update breaks a working app
+    effort: 8
+    look_for: 'upgrad|after (an? |the )?(recent |latest )?(updat|releas)|updating (from|to)|update (totally|breaks|broke)|migration|升级|\bsince (v|version|\d)|no longer|regression|stopped working|worked (fine )?(before|in)|used to work|since (updat|upgrad|the (last|latest))|updat.*not possible|after migrat|(last|latest|new|recent) (version|update|release).*(not|break|broke|error|fail|crash)|(not|broken|error|fail|crash).*(last|latest|new|recent) (version|update|release)'
+  speed:
+    name: Slow or frozen with a lot of data
+    effort: 8
+    look_for: '\bslow|performance|time-?outs?\b|timed? out|\bmemory|freez|frozen|\bhang(s|ing)?\b|\blag(gy|s)?\b|卡|慢|\bcpu\b|large (table|data|file|number)|takes? (too|very|so) long|\bseconds\b|page loads?|N\+1|性能'
+  phones:
+    name: Hard to use on a phone
+    effort: 5
+    look_for: '\bmobile|\bphones?\b|ipad|iphone|\bios\b|android|safari|responsive|touch ?screen|tablet|small screen|移动端|手机'
+  signin:
+    name: People can't sign in
+    effort: 5
+    look_for: '\bsso\b|saml|oidc|openid|oauth|ldap|log-?in\b|log in|sign-?in|sign in|logged out|password|2fa|2-factor|\bregist(er|ration)\b.*(user|not|fail)|users?.*\bregist|lock(ed)? ?out|登录'
+  alerts:
+    name: Alerts and emails that never arrive
+    effort: 3
+    look_for: 'notification|e-?mail|smtp|remind|in-app message|通知'
+  undo:
+    name: Work that disappears
+    effort: 5
+    look_for: '\bundo|\bredo\b|\btrash|restor|recover|histor(y|ies)|\blost\b|disappear|data loss|overwrit|wipe|accidental|\bvanish|\bgone\b|\bdropped\b|reset(s)? to|unintend'
+  typing:
+    name: Broken in other languages
+    effort: 3
+    look_for: '\bime\b|translat|i18n|locali[sz]|language|\brtl\b|unicode|umlaut|encod|japanese|chinese|korean|german|french|russian|arabic|portuguese|turkish|spanish|decimal|separator|翻译'
