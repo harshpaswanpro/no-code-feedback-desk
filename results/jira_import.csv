@@ -1,0 +1,324 @@
+Summary,Issue Type,Priority,Story Points,Labels,Description
+Broken in other languages,Story,High,3,customer-feedback typing,"As a field worker who does not use English, I want every label, search and file in my language, so that I can do my job without a translator.
+
+Acceptance criteria
+- Given a phone set to Arabic, when the app opens, then the text reads right to left and nothing overlaps.
+- Given a name with an accent, when I search for it without the accent, then it is found.
+- Given Korean or Chinese text, when I export it and open the file in Excel, then every character is readable.
+
+Edge cases
+- Typing Korean, where one letter is built from several key presses
+- A comma as the decimal sign, as in Brazil
+- A translation that is longer than its button
+
+How we will know it worked
+- Share of sessions in a language other than English that finish the form
+
+Evidence: 20 customers of 6 products; 57% of their reports not fixed after 30 days
+- https://github.com/Budibase/budibase/issues/17558
+- https://github.com/baserow/baserow/issues/4413
+- https://github.com/nocobase/nocobase/issues/10429"
+Dates that come out wrong,Story,High,3,customer-feedback dates,"As a supervisor, I want the day I pick to be the day that is saved, so that visits are not logged under the wrong date.
+
+Acceptance criteria
+- Given a user in any time zone, when they pick 14 March, then 14 March is saved, shown, filtered and exported.
+- Given a ""time only"" field, when a valid time is entered, then it is accepted.
+- Given two users in different time zones, when they open the same record, then a plain date looks the same to both.
+
+Edge cases
+- Users ahead of UTC, such as Japan, whose dates slip to the day before
+- The hour that repeats or disappears when clocks change
+- A filter for ""is exactly"" one day
+
+How we will know it worked
+- Dates edited again within ten minutes of being saved
+
+Evidence: 15 customers of 5 products; 75% of their reports not fixed after 30 days
+- https://github.com/nocobase/nocobase/issues/10133
+- https://github.com/nocodb/nocodb/issues/12784
+- https://github.com/nocodb/nocodb/issues/14471"
+Filters that miss or ignore records,Story,High,5,customer-feedback filters,"As a team lead, I want a filter to show every record that matches and nothing else, so that I can trust what I see.
+
+Acceptance criteria
+- Given a filter on a number, date, linked or calculated field, when it is applied, then the list matches a direct count of the data.
+- Given a grouped list, when the filter changes, then the groups and totals change with it.
+- Given a filter that cannot be applied, when the list loads, then the user is told, and never shown unfiltered data.
+
+Edge cases
+- Very long numbers stored as text
+- A record that stops matching while someone is editing it
+- A user whose role already hides some records
+
+How we will know it worked
+- Filters changed or cleared within five seconds
+
+Evidence: 30 customers of 5 products; 55% of their reports not fixed after 30 days
+- https://github.com/nocobase/nocobase/issues/10133
+- https://github.com/nocodb/nocodb/issues/14232
+- https://github.com/nocobase/nocobase/issues/8079"
+People can't sign in,Story,High,5,customer-feedback signin,"As an employee, I want to sign in with my company account at the first try, so that I can start work.
+
+Acceptance criteria
+- Given a working company account, when I sign in, then I land on the page I asked for.
+- Given an expired company key, when anyone tries to sign in, then an administrator can still get in and is told what to renew.
+- Given a failed sign-in, when the message appears, then it says what to do next.
+
+Edge cases
+- An e-mail address with an underscore or capital letters
+- The company's sign-in service is down for a minute
+- A user who was invited but has no role yet
+
+How we will know it worked
+- Sign-in attempts that succeed at the first try
+
+Evidence: 13 customers of 6 products; 71% of their reports not fixed after 30 days
+- https://github.com/nocodb/nocodb/issues/14048
+- https://github.com/ToolJet/ToolJet/issues/16495
+- https://github.com/nocobase/nocobase/issues/10137"
+Files that won't upload or open,Story,High,5,customer-feedback files,"As a field worker, I want my photo to upload and open for everyone, so that the office sees what I saw.
+
+Acceptance criteria
+- Given a photo from a phone camera, when it is attached, then it shows a small preview and opens in full.
+- Given a file that is too large or not allowed, when I pick it, then I am told before the upload starts.
+- Given a public form, when a file is attached, then it reaches the record.
+
+Edge cases
+- Two audio files in one field, where the wrong one plays
+- Files stored before the company changed its storage provider
+- A connection that drops halfway
+
+How we will know it worked
+- Uploads that finish and are opened at least once
+
+Evidence: 24 customers of 4 products; 58% of their reports not fixed after 30 days
+- https://github.com/nocodb/nocodb/issues/12943
+- https://github.com/nocobase/nocobase/issues/8754
+- https://github.com/nocodb/nocodb/issues/13030"
+Exports that fail or miss rows,Story,Medium,3,customer-feedback exports,"As an analyst, I want the exported file to match the screen, so that my report is right.
+
+Acceptance criteria
+- Given a filtered and sorted view, when I export it, then the file has the same rows, columns and order.
+- Given a cell with line breaks, when I open the CSV, then the row stays in one piece.
+- Given an export that fails, when it stops, then I am told why.
+
+Edge cases
+- Sorting by a field where many rows share a value, which repeats some rows and drops others
+- Currency values that arrive as text
+- A viewer who is allowed to export
+
+How we will know it worked
+- Exports repeated by the same person within ten minutes
+
+Evidence: 19 customers of 6 products; 42% of their reports not fixed after 30 days
+- https://github.com/Budibase/budibase/issues/19225
+- https://github.com/nocobase/nocobase/issues/9670
+- https://github.com/nocodb/nocodb/issues/12790"
+Linked fields that don't save or show,Story,Medium,8,customer-feedback links,"As an office user, I want a linked record to save and show its name everywhere, so that I never see a blank or a code.
+
+Acceptance criteria
+- Given a linked customer, when the record is saved from the app, an import or the API, then the link is there after a refresh.
+- Given a looked-up field, when its source changes, then every view shows the new value.
+- Given a linked record that is deleted, when I open the parent, then it opens and says the link is gone.
+
+Edge cases
+- More than 200 choices in the linked list
+- A table that links to itself
+- A lookup of another lookup
+
+How we will know it worked
+- Linked fields left empty after a save
+
+Evidence: 47 customers of 4 products; 41% of their reports not fixed after 30 days
+- https://github.com/nocodb/nocodb/issues/14232
+- https://github.com/nocobase/nocobase/issues/8079
+- https://github.com/nocodb/nocodb/issues/14229"
+An update breaks a working app,Story,Medium,8,customer-feedback updates,"As an app owner, I want my app to work the same after an update, so that I do not find out from my users.
+
+Acceptance criteria
+- Given an existing app, when the platform updates, then a saved set of real apps is opened and checked first.
+- Given an update that fails, when it stops, then the earlier version is running again without lost data.
+- Given a change that alters behaviour, when it ships, then owners are told in advance.
+
+Edge cases
+- Skipping several versions at once
+- An app that uses a feature being retired
+- Old links to records and pages
+
+How we will know it worked
+- Reports of broken apps in the week after an update
+
+Evidence: 39 customers of 6 products; 35% of their reports not fixed after 30 days
+- https://github.com/nocodb/nocodb/issues/12851
+- https://github.com/nocodb/nocodb/issues/13341
+- https://github.com/Budibase/budibase/issues/20077"
+Work that disappears,Story,Medium,5,customer-feedback undo,"As a builder, I want to bring back what I changed or lost, so that one slip does not cost a day.
+
+Acceptance criteria
+- Given a deleted block, field or record, when I choose undo, then it returns with its settings and data.
+- Given a small edit to a choice list, when I save, then the other choices are untouched.
+- Given an update, when I open the history, then the earlier entries are still there.
+
+Edge cases
+- Renaming a block that others refer to
+- Two people editing the same form
+- Leaving the page before saving
+
+How we will know it worked
+- Items restored within a day of being deleted
+
+Evidence: 11 customers of 5 products; 57% of their reports not fixed after 30 days
+- https://github.com/nocobase/nocobase/issues/10522
+- https://github.com/nocodb/nocodb/issues/13341
+- https://github.com/appsmithorg/appsmith/issues/41461"
+"It says it worked, but it didn't",Story,Medium,5,customer-feedback silent,"As any user, I want to be told when something was not saved, so that I can try again while I still remember it.
+
+Acceptance criteria
+- Given a save that changes nothing, when it returns, then the app does not say ""Saved"".
+- Given one bad value in a record, when I save, then I see which field and why.
+- Given a step that fails in the background, when it stops, then the owner gets a message.
+
+Edge cases
+- A value typed but not confirmed with Enter
+- A user who may edit the record but not that field
+- A pasted negative amount that loses its minus sign
+
+How we will know it worked
+- Saves where the stored record differs from what was sent
+
+Evidence: 20 customers of 4 products; 43% of their reports not fixed after 30 days
+- https://github.com/nocodb/nocodb/issues/14471
+- https://github.com/nocobase/nocobase/issues/9552
+- https://github.com/nocobase/nocobase/issues/10287"
+Hard to use on a phone,Story,Medium,5,customer-feedback phones,"As a field worker, I want every page to fit my phone, so that I do not have to wait until I reach a computer.
+
+Acceptance criteria
+- Given a phone screen, when any page opens, then nothing needs sideways scrolling.
+- Given a number field, when I tap it, then the number pad opens.
+- Given an open keyboard, when I choose from a list, then the choices are visible.
+
+Edge cases
+- Safari on an iPhone
+- A tablet turned sideways
+- A pop-up opened from another pop-up
+
+How we will know it worked
+- Forms started on a phone that are finished on it
+
+Evidence: 5 customers of 3 products; 80% of their reports not fixed after 30 days
+- https://github.com/nocobase/nocobase/issues/10559
+- https://github.com/appsmithorg/appsmith/issues/41496
+- https://github.com/appsmithorg/appsmith/issues/41437"
+Copy and paste that loses data,Story,Medium,3,customer-feedback copies,"As an office user, I want pasted rows to arrive exactly as I copied them, so that I can move work in from a spreadsheet.
+
+Acceptance criteria
+- Given many pasted rows, when they land, then every row triggers its workflow.
+- Given numbers and dates in local formats, when they are pasted, then the values are unchanged.
+- Given a copied app or table, when it opens, then all its settings came along.
+
+Edge cases
+- Negative amounts
+- Long text with quotes and line breaks
+- A name with brackets or a question mark
+
+How we will know it worked
+- Pasted rows edited again within ten minutes
+
+Evidence: 9 customers of 2 products; 56% of their reports not fixed after 30 days
+- https://github.com/nocodb/nocodb/issues/14442
+- https://github.com/nocodb/nocodb/issues/13763
+- https://github.com/nocodb/nocodb/issues/13001"
+Imports that drop or refuse rows,Story,Medium,5,customer-feedback imports,"As a new customer, I want my spreadsheet to come in completely, so that I can start with my own data.
+
+Acceptance criteria
+- Given a file with some bad rows, when it is imported, then the good rows come in and the bad ones are listed with a reason.
+- Given any import, when it ends, then I see how many rows came in out of how many.
+- Given a stuck import, when I press cancel, then it stops.
+
+Edge cases
+- Emoji or Chinese text in a choice list
+- A file above the size limit
+- Rows that already exist
+
+How we will know it worked
+- First imports where every row came in
+
+Evidence: 9 customers of 4 products; 56% of their reports not fixed after 30 days
+- https://github.com/ToolJet/ToolJet/issues/16494
+- https://github.com/baserow/baserow/issues/4597
+- https://github.com/nocodb/nocodb/issues/12975"
+"People see too much, or too little",Story,Medium,8,customer-feedback permissions,"As an administrator, I want each person to see and change only what their role allows, so that I can share the app safely.
+
+Acceptance criteria
+- Given a rule on rows, when a user opens a list, chart or export, then all three follow it.
+- Given a user with two roles, when they open the app, then they have what either role allows.
+- Given a page a user may not open, when the menu shows, then the page is not in it.
+
+Edge cases
+- An approval opened by someone outside the team
+- A user with no role
+- A rule based on a date
+
+How we will know it worked
+- Permission errors met by people doing normal work
+
+Evidence: 16 customers of 3 products; 44% of their reports not fixed after 30 days
+- https://github.com/nocodb/nocodb/issues/14327
+- https://github.com/nocobase/nocobase/issues/8112
+- https://github.com/nocobase/nocobase/issues/8178"
+Alerts and emails that never arrive,Story,Medium,3,customer-feedback alerts,"As a manager, I want every alert to reach me once, so that approvals do not sit unseen.
+
+Acceptance criteria
+- Given a new invite, when it is sent, then the e-mail arrives and its link works.
+- Given a failed e-mail, when the server refuses it, then the sender sees that it failed.
+- Given a sender address in the settings, when any e-mail goes out, then it uses that address.
+
+Edge cases
+- Sending an invite again
+- The mail server allows only secure connections
+- The person already has an account
+
+How we will know it worked
+- Alerts opened within a day
+
+Evidence: 9 customers of 4 products; 20% of their reports not fixed after 30 days
+- https://github.com/nocodb/nocodb/issues/13922
+- https://github.com/nocodb/nocodb/issues/12865
+- https://github.com/baserow/baserow/issues/5640"
+Hidden fields break the form,Story,Medium,3,customer-feedback conditions,"As a field worker, I want to be asked only for fields I can see, so that I can send the form.
+
+Acceptance criteria
+- Given a required field that is hidden, when I submit, then it does not stop me.
+- Given a hidden field that becomes visible, when I leave it empty, then I am asked for it.
+- Given a rule based on a linked record, when the record changes, then the field shows or hides at once.
+
+Edge cases
+- A field inside a hidden section
+- A field hidden when the page opens
+- An answer typed before the field was hidden
+
+How we will know it worked
+- Submit attempts that fail on a field not on screen
+
+Evidence: 4 customers of 2 products; 29% of their reports not fixed after 30 days
+- https://github.com/baserow/baserow/issues/4794
+- https://github.com/nocodb/nocodb/issues/13803
+- https://github.com/baserow/baserow/issues/5203"
+Slow or frozen with a lot of data,Story,Medium,8,customer-feedback speed,"As an office user, I want big lists to open quickly, so that growth does not slow my team down.
+
+Acceptance criteria
+- Given 50,000 records, when a list opens, then the first rows show within two seconds.
+- Given a list with linked columns, when it opens, then it takes no more than twice as long as one without.
+- Given a page left open all day, when I return, then it still responds.
+
+Edge cases
+- Searching inside a linked list
+- Many people opening the app at the same time
+- A slow outside database
+
+How we will know it worked
+- Time until the first rows show, for the slowest one in twenty
+
+Evidence: 16 customers of 3 products; 29% of their reports not fixed after 30 days
+- https://github.com/nocodb/nocodb/issues/14232
+- https://github.com/nocodb/nocodb/issues/12680
+- https://github.com/nocobase/nocobase/issues/8270"

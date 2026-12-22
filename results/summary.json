@@ -1,0 +1,61 @@
+{
+  "collected": 7933,
+  "in_the_year": 2837,
+  "tagged_user_by_github": 2007,
+  "funnel": {
+    "customer": 987,
+    "known staff": 829,
+    "contributes code": 786,
+    "reports too often": 230,
+    "internal task": 4,
+    "bot": 1
+  },
+  "customers": 706,
+  "suggested": 527,
+  "confirmed": 329,
+  "customers_with_a_listed_problem": 238,
+  "sprint": [
+    "typing",
+    "dates",
+    "filters",
+    "signin",
+    "files"
+  ],
+  "sprint_points": 21,
+  "loudest": "links",
+  "sprint_if_customers_report_at_most": {
+    "2": [
+      "dates",
+      "files",
+      "filters",
+      "signin",
+      "typing"
+    ],
+    "1": [
+      "dates",
+      "files",
+      "filters",
+      "signin",
+      "typing"
+    ]
+  },
+  "in_sprint_share": {
+    "typing": 0.7705,
+    "dates": 0.7255,
+    "filters": 0.753,
+    "signin": 0.673,
+    "files": 0.6415,
+    "exports": 0.524,
+    "links": 0.274,
+    "updates": 0.211,
+    "undo": 0.1935,
+    "silent": 0.177,
+    "phones": 0.1825,
+    "copies": 0.1725,
+    "imports": 0.1185,
+    "permissions": 0.0185,
+    "alerts": 0.063,
+    "conditions": 0.0695,
+    "speed": 0.0035
+  }
+}
