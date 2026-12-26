@@ -1,5 +1,7 @@
 # No-code feedback desk
 
+> **One sprint. What do you fix first?** The problems rivals leave waiting. Five fixes cover 47% of the unmet need.
+
 **Customers of six no-code tools filed 987 public reports in a year. If you ran a rival tool and had one two-week sprint, what should you fix first?**
 
 Real feedback, sorted, ranked and turned into user stories a team can start on.
@@ -111,3 +113,5 @@ The tests cover the data checks, the customer rule, the ranking, the Excel and J
 Reports come from the public GitHub pages of the six products. Details are in [`data/README.md`](data/README.md). Code: [MIT](LICENSE).
 
 An independent project, not connected to these products or to any other no-code company.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
