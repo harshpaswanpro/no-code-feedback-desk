@@ -58,10 +58,10 @@ def test_backlog_opens_in_excel_and_jira(built):
 
 def test_page_is_one_file_with_valid_data(built):
     root, summary = built
-    page = (root / "docs" / "index.html").read_text(encoding="utf-8")
+    page = (root / "docs" / "tool" / "index.html").read_text(encoding="utf-8")
     data = json.loads(re.search(r"const D=(.*);\n", page).group(1))
     assert len(data["problems"]) == 17 and data["funnel"] == summary["funnel"]
-    assert not re.search(r"<(script|link|img)[^>]+(src|href)=", page)
+    assert not re.search(r"<(script|link(?! rel=\"canonical\")|img)[^>]+(src|href)=", page)
     for problem in data["problems"]:
         assert re.search(rf"\b{problem['key']}:\(\)=>", page), f"the phone has no fault for {problem['key']}"
 

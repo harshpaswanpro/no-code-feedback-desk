@@ -1,4 +1,4 @@
-"""Write docs/index.html: one self-contained page with a phone app that breaks the way customers describe."""
+"""Write docs/tool/index.html: one self-contained page with a phone app that breaks the way customers describe."""
 
 import json
 from pathlib import Path

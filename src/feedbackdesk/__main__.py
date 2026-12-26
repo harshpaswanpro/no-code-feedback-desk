@@ -1,4 +1,4 @@
-"""feedbackdesk run        rebuild results/, assets/ and docs/index.html from data/
+"""feedbackdesk run        rebuild results/, assets/ and docs/tool/index.html from data/
 feedbackdesk review     list suggested reports that nobody has read yet, in results/to_read.csv"""
 
 import argparse
@@ -70,7 +70,7 @@ def run(root: Path) -> dict:
     table.round(6).to_csv(results / "ranking.csv", index=False, lineterminator="\n")
     (results / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     charts.draw(root / "assets", summary, table)
-    site.write_page(root / "docs" / "index.html", site.page_data(table, stories, proof, summary, cfg))
+    site.write_page(root / "docs" / "tool" / "index.html", site.page_data(table, stories, proof, summary, cfg))
     log.info("next sprint: %s", ", ".join(table.loc[table["in_sprint"], "name"]))
     return summary
 

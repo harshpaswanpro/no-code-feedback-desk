@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The broken app</title>
+<link rel="canonical" href="https://harshpaswanpro.github.io/no-code-feedback-desk/tool/"><meta name="author" content="Harsh Paswan"><meta property="og:type" content="website"><meta property="og:url" content="https://harshpaswanpro.github.io/no-code-feedback-desk/tool/"><meta property="og:title" content="The broken app"><meta property="og:description" content="A phone app that breaks the way real customers of six no-code tools describe. Find the faults, then spend one sprint fixing it."><meta property="og:image" content="https://harshpaswanpro.github.io/no-code-feedback-desk/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A phone app that breaks the way real customers of six no-code tools describe. Find the faults, then spend one sprint fixing it.">
+<style>
+:root{--ink:#1b2240;--soft:#56607c;--canvas:#dfe6f3;--dot:#b9c5de;--card:#fff;--line:#c6cfe2;--fault:#cf3526;--heal:#13744f;--ticket:#ffd84d;--app:#3350c9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--canvas) radial-gradient(var(--dot) 1.4px,transparent 1.6px) 0 0/22px 22px;font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",sans-serif}
+h1,h2,h3,.big{font-family:"Arial Rounded MT Bold","SF Pro Rounded",ui-rounded,"Segoe UI",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 24px 60px}
+header{max-width:760px;margin-bottom:26px}
+h1{font-size:clamp(38px,6.4vw,72px);margin:0 0 12px}
+header p{font-size:18px;margin:0;max-width:60ch}
+.bench{display:grid;grid-template-columns:372px minmax(0,1fr);gap:36px;align-items:start}
+.left{position:sticky;top:16px}
+/* phone */
+.phone{background:var(--ink);border-radius:42px;padding:12px;box-shadow:0 18px 40px -18px #1b224099}
+.screen{background:#f6f8fd;border-radius:31px;height:min(720px,calc(100vh - 90px));min-height:540px;overflow:auto;overflow-x:hidden;position:relative;font-size:14px;scrollbar-width:none}
+.bar{position:sticky;top:0;z-index:3;background:var(--app);color:#fff;padding:12px 14px 10px;border-radius:31px 31px 0 0}
+.bar h2{font-size:20px;margin:0}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px}
+.langs{display:flex;gap:4px}
+.langs button{background:#ffffff26;border:0;color:#fff;border-radius:7px;padding:4px 9px;min-height:30px;font-size:13px}
+.langs button[aria-pressed=true]{background:#fff;color:var(--app);font-weight:700}
+.chip{border:1px solid #ffffff90;background:none;color:#fff;border-radius:99px;padding:4px 12px;min-height:32px;font-size:13px}
+.body{padding:10px 12px 26px}
+.sec{font-size:17px;margin:18px 2px 6px}
+.b{position:relative;background:#fff;border:1.5px solid #dbe2f0;border-radius:12px;padding:9px 11px;margin:7px 0;transition:border-color .2s,background .3s}
+.b label,.b .lab{display:block;font-size:12px;color:var(--soft);margin-bottom:4px}
+.b .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.b input,.b select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:36px;background:#fff}
+.act{border:1px solid var(--app);background:#fff;color:var(--app);border-radius:9px;padding:6px 12px;min-height:36px;font-weight:600;font-size:13.5px}
+.act.main{background:var(--app);color:#fff;width:100%;min-height:42px}
+.out{font-size:13px;margin-top:6px;min-height:19px}
+.bad{color:var(--fault);font-weight:600}.good{color:var(--heal);font-weight:600}
+.found{border:1.5px dashed var(--fault);background:#fff6f4}
+.fixed{border:1.5px solid var(--heal);background:#f3fbf7}
+.bar .slot{border-radius:9px;border:1.5px solid transparent;padding:3px 5px;margin:0 -5px}
+.bar .found{background:#7d2436;border-color:#ffb4aa}.bar .fixed{background:#0f5c4a;border-color:#8fe3c0}
+.plaster{position:absolute;top:-8px;right:12px;width:44px;height:17px;background:#ffd9a8;border-radius:9px;transform:rotate(-9deg);border:1px solid #d79f5b;display:none;pointer-events:none}
+.plaster::after{content:"";position:absolute;inset:3px 13px;background:#fff3df radial-gradient(#c98f4a 1px,transparent 1.3px) 0 0/5px 5px;border-radius:3px}
+.fixed>.plaster{display:block;animation:stick .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stick{from{transform:translateY(-26px) rotate(22deg) scale(1.5);opacity:0}}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days button{border:1px solid var(--line);background:#fff;border-radius:8px;min-height:44px;padding:2px;font-size:12px;line-height:1.2}
+.days b{display:block;font-size:15px}
+.days button.on{background:var(--app);color:#fff;border-color:var(--app)}
+.days button.asked{border:2px dashed var(--fault)}
+.pic{width:64px;height:48px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;background:#eef1f8;overflow:hidden;font-size:11px;color:var(--soft)}
+.wide{white-space:nowrap;width:560px;text-align:right;padding-right:16px}
+.b.over{overflow:hidden}
+.visits{list-style:none;margin:6px 0 0;padding:0}
+.visits li{display:flex;justify-content:space-between;gap:8px;padding:6px 2px;border-top:1px solid #e4e9f4}
+.visits li:first-child{border:0}
+.st{font-size:12px;border-radius:99px;padding:1px 9px;background:#e6ebf7;white-space:nowrap}
+.st.open{background:#ffe9b0}
+.sheet{font:12px/1.5 ui-monospace,Consolas,monospace;background:#f3f5fb;border-radius:7px;padding:6px 8px;margin-top:6px;white-space:pre;overflow:auto}
+.sheet .bad{background:#ffe1dc}
+.crash{position:absolute;inset:0;z-index:5;background:#fff;border-radius:31px;display:grid;place-content:center;text-align:center;padding:26px;gap:10px}
+.crash code{color:var(--fault);font-size:12.5px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--app);border-radius:50%;animation:turn .8s linear infinite;vertical-align:-2px}
+@keyframes turn{to{transform:rotate(1turn)}}
+.tally{margin:10px 6px 0;font-size:14.5px;text-align:center}
+/* board */
+.sprint{background:var(--ink);color:#fff;border-radius:20px;padding:18px 20px;position:sticky;top:16px;z-index:4}
+.sprint .line{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.big{font-size:38px;margin:0 0 4px}
+.sprint p:not(.big){margin:2px 0 0;color:#c9d2ea;font-size:14.5px}
+.pts{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;margin:14px 0 12px}
+.pts i{height:20px;border-radius:4px;background:#ffffff1f}
+.pts i.on{background:var(--ticket)}.pts i.first{margin-left:3px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{border:1.5px solid #ffffff80;background:none;color:#fff;border-radius:10px;padding:8px 14px;min-height:42px;font-weight:600}
+.btns .go{background:var(--ticket);border-color:var(--ticket);color:var(--ink)}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none}
+.t{background:var(--card);border:1.5px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
+.t.found{background:#fff}
+.t.in{background:var(--ticket);border:1.5px solid #b98f00}
+.t .open{all:unset;cursor:pointer;padding:12px 14px 6px;flex:1;border-radius:14px}
+.t .open:focus-visible{outline:3px solid var(--ink)}
+.t h3{font-size:17px;margin:0 0 6px;line-height:1.15}
+.t .open:hover h3{text-decoration:underline}
+.t small{font-size:13.5px;color:var(--soft);display:block}.t.in small{color:#4a3f10}
+.t .foot{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 10px 14px;gap:8px}
+.pips{display:flex;gap:3px;align-items:center;font-size:13.5px}
+.t .fix{border:0;border-radius:9px;background:var(--ink);color:#fff;padding:7px 14px;min-height:38px;font-weight:600}
+.t.in .fix{background:#fff;color:var(--ink)}
+.t .fix[aria-disabled=true]{background:#e3e8f3;color:#5a6480;cursor:not-allowed}
+dialog{border:0;border-radius:20px;padding:0;max-width:680px;width:calc(100vw - 28px);max-height:86vh;color:var(--ink);box-shadow:0 30px 80px -20px #000a}
+dialog::backdrop{background:#1b2240a6}
+.d{padding:24px 26px}
+.d h2{font-size:29px;margin:0 44px 8px 0}
+.d h3{font-size:16.5px;margin:20px 0 6px;letter-spacing:0}
+.d ul{margin:0;padding-left:19px}.d li{margin:5px 0}
+.said{list-style:none;padding:0!important}
+.said li{border-left:0;background:#f0f3fa;border-radius:4px 14px 14px 14px;padding:9px 13px;margin:7px 0;overflow-wrap:anywhere}
+.said a{color:inherit}.said span{font-size:13px;color:var(--soft);display:block}
+.x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#e9edf6;font-size:19px}
+.step{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.step button{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:20px}
+.how{margin-top:56px;background:var(--card);border-radius:22px;padding:28px 30px;display:grid;grid-template-columns:1.15fr 1fr;gap:36px}
+.how h2{font-size:28px;margin:0 0 10px}.how p{margin:0 0 12px;max-width:58ch}
+.who{display:grid;gap:7px;align-content:start}
+.who div{display:grid;grid-template-columns:148px 1fr;gap:10px;align-items:center;font-size:14.5px}
+.who i{display:inline-block;height:20px;border-radius:0 4px 4px 0;background:#aeb8cc;vertical-align:middle;margin-right:8px}
+.who .me i{background:var(--fault)}.who .me{font-weight:700}
+.how a{color:var(--app)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){
+ .wrap{padding:24px 14px 120px}.bench{grid-template-columns:minmax(0,1fr);gap:20px}.left{position:static;max-width:400px;margin:0 auto;width:100%}
+ .screen{height:600px}
+ .right{display:contents}
+ .sprint{position:fixed;left:8px;right:8px;top:auto;bottom:8px;padding:10px 14px;border-radius:16px;z-index:9}
+ .big{font-size:19px;margin:0}.sprint .line{flex-wrap:nowrap;align-items:center;gap:8px}.sprint p:not(.big){font-size:12.5px;line-height:1.25}.pts{margin:8px 0 2px}.pts i{height:9px}.btns{flex-wrap:nowrap}.btns button{min-height:42px;padding:4px 9px;font-size:13px;line-height:1.1}
+ .how{grid-template-columns:minmax(0,1fr);padding:22px 18px}
+}
+@media(max-width:900px){.sprint .hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.spin{border-top-color:var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>This app is broken. Fix it in one sprint.</h1>
+<p id="lead"></p>
+</header>
+<main class="bench">
+<section class="left" aria-label="The broken phone app">
+<div class="phone"><div class="screen" id="screen"></div></div>
+<p class="tally" id="tally" aria-live="polite"></p>
+</section>
+<section class="right" aria-label="Sprint board">
+<div class="sprint">
+<div class="line"><div><p class="big" id="left"></p><p id="cleared"></p></div>
+<div class="btns"><button class="go" id="planner">Planner's sprint</button><button id="clear">Start again</button></div></div>
+<div class="pts" id="pts" aria-hidden="true"></div>
+<p class="hint" id="verdict" aria-live="polite"></p>
+</div>
+<ul class="tickets" id="tickets"></ul>
+</section>
+</main>
+<section class="how">
+<div>
+<h2>Whose complaints are these?</h2>
+<p id="how1"></p>
+<p>The rest is staff, testers and people who write the code. Counting them would rank the team's to-do list, not what customers need.</p>
+<p>A problem's value is the share of customers who report it, times the share of those reports still not fixed after <span id="days"></span> days. The planner picks the set worth the most that fits the sprint. Effort points are guesses: open a ticket to change one.</p>
+<p><a href="https://github.com/harshpaswanpro/no-code-feedback-desk">Code, data and limits on GitHub</a>. The phone app is invented. The complaints are public GitHub reports on Appsmith, Baserow, Budibase, NocoBase, NocoDB and ToolJet. An independent project, not connected to them or to any other no-code company.</p>
+</div>
+<div class="who" id="who"></div>
+</section>
+</div>
+<dialog id="dlg" aria-labelledby="dname"></dialog>
+<script>
+const D={"points":21,"days":30,"problems":[{"key":"typing","name":"Broken in other languages","people":20,"products":6,"waiting":0.5652,"unmet":0.014294,"effort":3,"sure":0.7705,"said":[["Budibase","The filtering does not recognize large umlauts","https://github.com/Budibase/budibase/issues/17558",true],["Baserow","feat: add Chinese Language","https://github.com/baserow/baserow/issues/4413",true],["NocoBase","[Bug] Calendar block day headers not translated when using es-ES locale (react-big-calendar UMD bundle ignores dayjs locale)","https://github.com/nocobase/nocobase/issues/10429",true],["NocoDB","🐛 Bug: the Chinese characters are garbled when exporting to CSV","https://github.com/nocodb/nocodb/issues/12715",true],["NocoDB","🔦 Feature: 字段类型变为中文 [i18n- Support for field types in Chinese]","https://github.com/nocodb/nocodb/issues/12805",true],["ToolJet","Add Turkish interface localization","https://github.com/ToolJet/ToolJet/issues/18346",true]],"story":"As a field worker who does not use English, I want every label, search and file in my language, so that I can do my job without a translator.","acceptance":["Given a phone set to Arabic, when the app opens, then the text reads right to left and nothing overlaps.","Given a name with an accent, when I search for it without the accent, then it is found.","Given Korean or Chinese text, when I export it and open the file in Excel, then every character is readable."],"edge_cases":["Typing Korean, where one letter is built from several key presses","A comma as the decimal sign, as in Brazil","A translation that is longer than its button"],"measure":"Share of sessions in a language other than English that finish the form"},{"key":"dates","name":"Dates that come out wrong","people":15,"products":5,"waiting":0.75,"unmet":0.012971,"effort":3,"sure":0.7255,"said":[["NocoBase","Date filter diffyers from 1 day when equal operator is selected","https://github.com/nocobase/nocobase/issues/10133",true],["NocoDB","🐛 Bug: date mapping as one day off","https://github.com/nocodb/nocodb/issues/12784",true],["NocoDB","`convertDateTime` applies a fixed Europe/Berlin-like offset regardless of container `TZ` — affects `CreatedTime`/`UpdatedTime` (since #8593/#10835) and silently corrupts raw storage for regular `DateTime` columns","https://github.com/nocodb/nocodb/issues/14471",true],["Budibase","Date Picker with \"Time only\" and required validation fails","https://github.com/Budibase/budibase/issues/17949",true],["NocoBase","Unexpected Timezone Offset and Null Failure in Formula.js Fields","https://github.com/nocobase/nocobase/issues/9145",true],["NocoDB","🐛 Bug: Newly created account shows \"1 hour ago\" in user list (timezone offset issue)","https://github.com/nocodb/nocodb/issues/13464",true]],"story":"As a supervisor, I want the day I pick to be the day that is saved, so that visits are not logged under the wrong date.","acceptance":["Given a user in any time zone, when they pick 14 March, then 14 March is saved, shown, filtered and exported.","Given a \"time only\" field, when a valid time is entered, then it is accepted.","Given two users in different time zones, when they open the same record, then a plain date looks the same to both."],"edge_cases":["Users ahead of UTC, such as Japan, whose dates slip to the day before","The hour that repeats or disappears when clocks change","A filter for \"is exactly\" one day"],"measure":"Dates edited again within ten minutes of being saved"},{"key":"filters","name":"Filters that miss or ignore records","people":30,"products":5,"waiting":0.5484,"unmet":0.021537,"effort":5,"sure":0.753,"said":[["NocoBase","Date filter diffyers from 1 day when equal operator is selected","https://github.com/nocobase/nocobase/issues/10133",true],["NocoDB","🐛 Bug: Searching in linked records is very slow and unreliable","https://github.com/nocodb/nocodb/issues/14232",true],["NocoBase","[Bug] Search filter not working for formula fields with string dataType in association Select components on v2 pages","https://github.com/nocobase/nocobase/issues/8079",true],["NocoDB","🐛 Bug: [External DB] DateTime filter \"is after\" + \"number of days ago\" crashes with `TypeError: i.replace is not a function`","https://github.com/nocodb/nocodb/issues/13101",true],["NocoDB","🐛 Bug: Filtering says Failed to sync count: The table does not exist.","https://github.com/nocodb/nocodb/issues/13460",true],["Baserow","Some rows disappear when group by is activitated","https://github.com/baserow/baserow/issues/6055",true]],"story":"As a team lead, I want a filter to show every record that matches and nothing else, so that I can trust what I see.","acceptance":["Given a filter on a number, date, linked or calculated field, when it is applied, then the list matches a direct count of the data.","Given a grouped list, when the filter changes, then the groups and totals change with it.","Given a filter that cannot be applied, when the list loads, then the user is told, and never shown unfiltered data."],"edge_cases":["Very long numbers stored as text","A record that stops matching while someone is editing it","A user whose role already hides some records"],"measure":"Filters changed or cleared within five seconds"},{"key":"signin","name":"People can't sign in","people":13,"products":6,"waiting":0.7143,"unmet":0.019302,"effort":5,"sure":0.673,"said":[["NocoDB","🐛 Bug: Google OAuth doesn't function as expected","https://github.com/nocodb/nocodb/issues/14048",true],["ToolJet","Support additional JWT signing algorithms (ES256/ES384/ES512, PS256, etc.) for OpenID Connect login","https://github.com/ToolJet/ToolJet/issues/16495",true],["NocoBase","[Bug] LDAP sign-in fails with \"must either provide a buffer via raw or some value\" — regression in v2.1.28 (works on v2.1.25)","https://github.com/nocobase/nocobase/issues/10137",true],["NocoBase","LDAP sign-in intermittently fails with \"must either provide a buffer via raw or some value\" — recurring across versions, root cause still unresolved","https://github.com/nocobase/nocobase/issues/10285",true],["Appsmith","[Bug]: Allowing only invited users to register is not working","https://github.com/appsmithorg/appsmith/issues/41544",true],["Baserow","Application User Sources not applied after publish - login redirect blocked","https://github.com/baserow/baserow/issues/4331",true]],"story":"As an employee, I want to sign in with my company account at the first try, so that I can start work.","acceptance":["Given a working company account, when I sign in, then I land on the page I asked for.","Given an expired company key, when anyone tries to sign in, then an administrator can still get in and is told what to renew.","Given a failed sign-in, when the message appears, then it says what to do next."],"edge_cases":["An e-mail address with an underscore or capital letters","The company's sign-in service is down for a minute","A user who was invited but has no role yet"],"measure":"Sign-in attempts that succeed at the first try"},{"key":"files","name":"Files that won't upload or open","people":24,"products":4,"waiting":0.5833,"unmet":0.018049,"effort":5,"sure":0.6415,"said":[["NocoDB","🐛 Bug: [Self-hosted] Unable to download files from attachment fields from Base V3","https://github.com/nocodb/nocodb/issues/12943",true],["NocoBase","[BUG] Download button in image preview is opening a new tab instead of direct download","https://github.com/nocobase/nocobase/issues/8754",true],["NocoDB","🐛 Bug: Form Preview shows extra fields, but Shared Form hides them (shows “-”) + attachment image not displayed","https://github.com/nocodb/nocodb/issues/13030",true],["Budibase","Automation Update/Create row attachment: stored key loses the dot before the extension (`uuidpdf`), file served without Content-Type","https://github.com/Budibase/budibase/issues/19709",true],["NocoDB","🐛 Bug: Thumbnails and downloads broken for local disk images after configuring S3 storage","https://github.com/nocodb/nocodb/issues/12685",true],["NocoDB","🐛 Bug: Cannot delete attachment from UI - \"Cannot read properties of undefined (reading 'id')\" in FileReference.delete","https://github.com/nocodb/nocodb/issues/13096",true]],"story":"As a field worker, I want my photo to upload and open for everyone, so that the office sees what I saw.","acceptance":["Given a photo from a phone camera, when it is attached, then it shows a small preview and opens in full.","Given a file that is too large or not allowed, when I pick it, then I am told before the upload starts.","Given a public form, when a file is attached, then it reaches the record."],"edge_cases":["Two audio files in one field, where the wrong one plays","Files stored before the company changed its storage provider","A connection that drops halfway"],"measure":"Uploads that finish and are opened at least once"},{"key":"exports","name":"Exports that fail or miss rows","people":19,"products":6,"waiting":0.4211,"unmet":0.009398,"effort":3,"sure":0.524,"said":[["Budibase","Exporting the workspace (with exporting rows) not working","https://github.com/Budibase/budibase/issues/19225",true],["NocoBase","File collection export createdby updatedby is empty","https://github.com/nocobase/nocobase/issues/9670",true],["NocoDB","🔦 Feature: Exporting databases only allows CSV, it doesn't allow me to export in .json format","https://github.com/nocodb/nocodb/issues/12790",true],["Appsmith","[Bug]: Table \"Download as CSV\" breaks rows when a cell has more than one line break","https://github.com/appsmithorg/appsmith/issues/42382",true],["NocoDB","🐛 Bug: the Chinese characters are garbled when exporting to CSV","https://github.com/nocodb/nocodb/issues/12715",true],["NocoDB","🐛 Bug: An error occurs when exporting documents in on-premises deployment mode. [本地部署模式下，导出文档提示报错]","https://github.com/nocodb/nocodb/issues/13605",true]],"story":"As an analyst, I want the exported file to match the screen, so that my report is right.","acceptance":["Given a filtered and sorted view, when I export it, then the file has the same rows, columns and order.","Given a cell with line breaks, when I open the CSV, then the row stays in one piece.","Given an export that fails, when it stops, then I am told why."],"edge_cases":["Sorting by a field where many rows share a value, which repeats some rows and drops others","Currency values that arrive as text","A viewer who is allowed to export"],"measure":"Exports repeated by the same person within ten minutes"},{"key":"links","name":"Linked fields that don't save or show","people":47,"products":4,"waiting":0.4118,"unmet":0.017876,"effort":8,"sure":0.274,"said":[["NocoDB","🐛 Bug: Searching in linked records is very slow and unreliable","https://github.com/nocodb/nocodb/issues/14232",true],["NocoBase","[Bug] Search filter not working for formula fields with string dataType in association Select components on v2 pages","https://github.com/nocobase/nocobase/issues/8079",true],["NocoDB","🐛 Bug: Some lookup fields resolve to \"null\" values in API, Grid View and CSV export on self-hosted deployments","https://github.com/nocodb/nocodb/issues/14229",true],["NocoDB","🐛 Bug: Relationship using custom IDs behaves incorrectly","https://github.com/nocodb/nocodb/issues/12693",true],["NocoBase","Render failed in sub-sub-table component (display mode: display only)","https://github.com/nocobase/nocobase/issues/8373",true],["NocoDB","🐛 Bug: Endpoint does not return the full list of paginated linked records inline","https://github.com/nocodb/nocodb/issues/12717",true]],"story":"As an office user, I want a linked record to save and show its name everywhere, so that I never see a blank or a code.","acceptance":["Given a linked customer, when the record is saved from the app, an import or the API, then the link is there after a refresh.","Given a looked-up field, when its source changes, then every view shows the new value.","Given a linked record that is deleted, when I open the parent, then it opens and says the link is gone."],"edge_cases":["More than 200 choices in the linked list","A table that links to itself","A lookup of another lookup"],"measure":"Linked fields left empty after a save"},{"key":"updates","name":"An update breaks a working app","people":39,"products":6,"waiting":0.3514,"unmet":0.016624,"effort":8,"sure":0.211,"said":[["NocoDB","🐛 Bug: `No super user found in the system, cannot create default workspace` after update to 0.301.0","https://github.com/nocodb/nocodb/issues/12851",true],["NocoDB","🐛 Bug: Record revision history is gone after upgrading to 0.301.5","https://github.com/nocodb/nocodb/issues/13341",true],["Budibase","Deleted Apps Re-appear After Update","https://github.com/Budibase/budibase/issues/20077",true],["NocoBase","[Bug] LDAP sign-in fails with \"must either provide a buffer via raw or some value\" — regression in v2.1.28 (works on v2.1.25)","https://github.com/nocobase/nocobase/issues/10137",true],["NocoDB","🐛 Bug: [Self Hosted] containrrr/watchtower keeps restarting after server update-upgrade","https://github.com/nocodb/nocodb/issues/12735",true],["NocoDB","Error fetching data on all views after upgrading from 0.265.1 to 0.301.5 (MySQL 9.0.1)","https://github.com/nocodb/nocodb/issues/13404",true]],"story":"As an app owner, I want my app to work the same after an update, so that I do not find out from my users.","acceptance":["Given an existing app, when the platform updates, then a saved set of real apps is opened and checked first.","Given an update that fails, when it stops, then the earlier version is running again without lost data.","Given a change that alters behaviour, when it ships, then owners are told in advance."],"edge_cases":["Skipping several versions at once","An app that uses a feature being retired","Old links to records and pages"],"measure":"Reports of broken apps in the week after an update"},{"key":"undo","name":"Work that disappears","people":11,"products":5,"waiting":0.5714,"unmet":0.009228,"effort":5,"sure":0.1935,"said":[["NocoBase","[Bug] New UI blocks are dropped after navigating to settings","https://github.com/nocobase/nocobase/issues/10522",true],["NocoDB","🐛 Bug: Record revision history is gone after upgrading to 0.301.5","https://github.com/nocodb/nocodb/issues/13341",true],["Appsmith","[Bug]: Widget disappears on rename","https://github.com/appsmithorg/appsmith/issues/41461",true],["Appsmith","[Bug]: appsmithctl restore and backup-failure mail pick the \"most recent\" backup by directory order, not by time","https://github.com/appsmithorg/appsmith/issues/42297",true],["Appsmith","[Bug]: appsmithctl restore ignores --backup-db-name=\u003cname> and restores from the manifest database name","https://github.com/appsmithorg/appsmith/issues/42295",true],["Appsmith","[Bug]: appsmithctl restore extracts into /tmpXXXXXX at the filesystem root instead of inside the temp directory","https://github.com/appsmithorg/appsmith/issues/42296",true]],"story":"As a builder, I want to bring back what I changed or lost, so that one slip does not cost a day.","acceptance":["Given a deleted block, field or record, when I choose undo, then it returns with its settings and data.","Given a small edit to a choice list, when I save, then the other choices are untouched.","Given an update, when I open the history, then the earlier entries are still there."],"edge_cases":["Renaming a block that others refer to","Two people editing the same form","Leaving the page before saving"],"measure":"Items restored within a day of being deleted"},{"key":"silent","name":"It says it worked, but it didn't","people":20,"products":4,"waiting":0.4286,"unmet":0.009191,"effort":5,"sure":0.177,"said":[["NocoDB","`convertDateTime` applies a fixed Europe/Berlin-like offset regardless of container `TZ` — affects `CreatedTime`/`UpdatedTime` (since #8593/#10835) and silently corrupts raw storage for regular `DateTime` columns","https://github.com/nocodb/nocodb/issues/14471",true],["NocoBase","External data source destroy silently ignores filterByTk[fieldName]=value format — record not deleted despite HTTP 200","https://github.com/nocobase/nocobase/issues/9552",true],["NocoBase","critical: update api error silently when scope doesn't allow","https://github.com/nocobase/nocobase/issues/10287",true],["NocoBase","Clicking the download button on the attachment details page yields no response","https://github.com/nocobase/nocobase/issues/9639",true],["NocoBase","Page tabs does not persist, reset to false every time we enter/exit UI editor mode","https://github.com/nocobase/nocobase/issues/9704",true],["NocoBase","flowSurfaces:configure returns 200 but column width has no effect after the width was changed in the UI","https://github.com/nocobase/nocobase/issues/11234",true]],"story":"As any user, I want to be told when something was not saved, so that I can try again while I still remember it.","acceptance":["Given a save that changes nothing, when it returns, then the app does not say \"Saved\".","Given one bad value in a record, when I save, then I see which field and why.","Given a step that fails in the background, when it stops, then the owner gets a message."],"edge_cases":["A value typed but not confirmed with Enter","A user who may edit the record but not that field","A pasted negative amount that loses its minus sign"],"measure":"Saves where the stored record differs from what was sent"},{"key":"phones","name":"Hard to use on a phone","people":5,"products":3,"waiting":0.8,"unmet":0.008329,"effort":5,"sure":0.1825,"said":[["NocoBase","Mobile: User Menu popover remains open when opening Change Password modal","https://github.com/nocobase/nocobase/issues/10559",true],["Appsmith","[Bug]: Currency Input should open numeric keypad on iOS (inputmode/type missing)","https://github.com/appsmithorg/appsmith/issues/41496",true],["Appsmith","[Bug]: Mobile iOS (Safari/Chrome) shows a blank page","https://github.com/appsmithorg/appsmith/issues/41437",true],["Appsmith","[Feature Request/Roadmap Clarification]: Native Responsive Layout Engine (Flexbox/Auto-Layout) for Stable Releases","https://github.com/appsmithorg/appsmith/issues/41978",true],["Budibase","Enhancement: add mobile-responsive button layout option for full-width","https://github.com/Budibase/budibase/issues/18803",false],["Appsmith","[Feature Request/Roadmap Clarification]: Native Responsive Layout Engine (Flexbox/Auto-Layout) for Stable Releases","https://github.com/appsmithorg/appsmith/issues/41979",false]],"story":"As a field worker, I want every page to fit my phone, so that I do not have to wait until I reach a computer.","acceptance":["Given a phone screen, when any page opens, then nothing needs sideways scrolling.","Given a number field, when I tap it, then the number pad opens.","Given an open keyboard, when I choose from a list, then the choices are visible."],"edge_cases":["Safari on an iPhone","A tablet turned sideways","A pop-up opened from another pop-up"],"measure":"Forms started on a phone that are finished on it"},{"key":"copies","name":"Copy and paste that loses data","people":9,"products":2,"waiting":0.5556,"unmet":0.004297,"effort":3,"sure":0.1725,"said":[["NocoDB","🐛 Bug: Copying a single Long Text cell wraps the value in double quotes when pasted outside NocoDB","https://github.com/nocodb/nocodb/issues/14442",true],["NocoDB","🐛 Bug: Cannot duplicate base - \"Expected 1 bindings, saw X\"","https://github.com/nocodb/nocodb/issues/13763",true],["NocoDB","🐛 Bug: Failed to copy to clipboard","https://github.com/nocodb/nocodb/issues/13001",true],["Budibase","Duplicating a table/agent/app/query fails or reuses a name when the name contains regex characters","https://github.com/Budibase/budibase/issues/19844",true],["NocoDB","🐛 Bug: Date field silently fails on unpadded input (typing) and wipes data on paste","https://github.com/nocodb/nocodb/issues/14194",true],["NocoDB","🐛 Bug: Copy/Paste of multiple rows for linked records","https://github.com/nocodb/nocodb/issues/13849",false]],"story":"As an office user, I want pasted rows to arrive exactly as I copied them, so that I can move work in from a spreadsheet.","acceptance":["Given many pasted rows, when they land, then every row triggers its workflow.","Given numbers and dates in local formats, when they are pasted, then the values are unchanged.","Given a copied app or table, when it opens, then all its settings came along."],"edge_cases":["Negative amounts","Long text with quotes and line breaks","A name with brackets or a question mark"],"measure":"Pasted rows edited again within ten minutes"},{"key":"imports","name":"Imports that drop or refuse rows","people":9,"products":4,"waiting":0.5556,"unmet":0.006761,"effort":5,"sure":0.1185,"said":[["ToolJet","Increase CSV import file size (currently 5MB)","https://github.com/ToolJet/ToolJet/issues/16494",true],["Baserow","No rows can be imported, if one fails uniqueness check","https://github.com/baserow/baserow/issues/4597",true],["NocoDB","🐛 Bug: [Self-hosted] 0.301.2 Unknown field unique constraint violation error when importing data only (existing table and custom primary key)","https://github.com/nocodb/nocodb/issues/12975",true],["Baserow","Allow cancelling a stuck Airtable import","https://github.com/baserow/baserow/issues/5929",true],["NocoDB","🐛 Bug: Import from URL in browser basically cannot work for end users","https://github.com/nocodb/nocodb/issues/13111",true],["NocoDB","🐛 Bug: Import table fails silently when there are emojis in \"List Single Select\" from Airtable","https://github.com/nocodb/nocodb/issues/12794",false]],"story":"As a new customer, I want my spreadsheet to come in completely, so that I can start with my own data.","acceptance":["Given a file with some bad rows, when it is imported, then the good rows come in and the bad ones are listed with a reason.","Given any import, when it ends, then I see how many rows came in out of how many.","Given a stuck import, when I press cancel, then it stops."],"edge_cases":["Emoji or Chinese text in a choice list","A file above the size limit","Rows that already exist"],"measure":"First imports where every row came in"},{"key":"permissions","name":"People see too much, or too little","people":16,"products":3,"waiting":0.4375,"unmet":0.00705,"effort":8,"sure":0.0185,"said":[["NocoDB","🔦 Feature: Dashboard roles & permission","https://github.com/nocodb/nocodb/issues/14327",true],["NocoBase","User view permissions in the department plugin were not filtered","https://github.com/nocobase/nocobase/issues/8112",true],["NocoBase","Page v2 Tabs not hiding corresponding to route permissions","https://github.com/nocobase/nocobase/issues/8178",true],["NocoBase","Approval form fails due to missing user context in permission check.","https://github.com/nocobase/nocobase/issues/8160",true],["NocoBase","[bug] Role union loses global Create permission when another collection has independent permissions","https://github.com/nocobase/nocobase/issues/11266",true],["NocoBase","Chart query ignores filter-form filter for users with a role data scope (applyQueryPermission overwrites $and)","https://github.com/nocobase/nocobase/issues/11363",true]],"story":"As an administrator, I want each person to see and change only what their role allows, so that I can share the app safely.","acceptance":["Given a rule on rows, when a user opens a list, chart or export, then all three follow it.","Given a user with two roles, when they open the app, then they have what either role allows.","Given a page a user may not open, when the menu shows, then the page is not in it."],"edge_cases":["An approval opened by someone outside the team","A user with no role","A rule based on a date"],"measure":"Permission errors met by people doing normal work"},{"key":"alerts","name":"Alerts and emails that never arrive","people":9,"products":4,"waiting":0.2,"unmet":0.002311,"effort":3,"sure":0.063,"said":[["NocoDB","🐛 Bug: Notifications doesn't work","https://github.com/nocodb/nocodb/issues/13922",true],["NocoDB","🐛 Bug: [Self Hosted] Reset email settings results in error","https://github.com/nocodb/nocodb/issues/12865",true],["Baserow","Baserow emails ignore FROM_EMAIL and use webmaster@localhost","https://github.com/baserow/baserow/issues/5640",false],["Appsmith","[Bug]: SMTP works only when TLS is disabled.","https://github.com/appsmithorg/appsmith/issues/42024",false],["Baserow","FROM_EMAIL env variable not used in automations if 'Use the instance SMTP server' is checked (self-hosted)","https://github.com/baserow/baserow/issues/5653",false],["NocoBase","In-App Messages not appearing after upgrading from 2.0-alpha.59 to 2.0-beta.1","https://github.com/nocobase/nocobase/issues/8325",false]],"story":"As a manager, I want every alert to reach me once, so that approvals do not sit unseen.","acceptance":["Given a new invite, when it is sent, then the e-mail arrives and its link works.","Given a failed e-mail, when the server refuses it, then the sender sees that it failed.","Given a sender address in the settings, when any e-mail goes out, then it uses that address."],"edge_cases":["Sending an invite again","The mail server allows only secure connections","The person already has an account"],"measure":"Alerts opened within a day"},{"key":"conditions","name":"Hidden fields break the form","people":4,"products":2,"waiting":0.2857,"unmet":0.002294,"effort":3,"sure":0.0695,"said":[["Baserow","Can not submit a form if one of the fields visibility is hidden from the start","https://github.com/baserow/baserow/issues/4794",true],["NocoDB","🔦 Feature: Form conditional logic: Lookup fields not available as condition source for \"Show on conditions\"","https://github.com/nocodb/nocodb/issues/13803",true],["Baserow","Hidden form fields still block submission in App Builder forms","https://github.com/baserow/baserow/issues/5203",false],["Baserow","App Builder: \"Update a row\" workflow action fails with \"field is required\" for a required form field hidden by conditional visibility","https://github.com/baserow/baserow/issues/6252",false],["Baserow","Form fields hidden by a visibility condition set on a parent element block form submission — even when the fields are not required","https://github.com/baserow/baserow/issues/6462",false],["Baserow","Required conditional field (when visible) fails to trigger \"This field is required\" error on submit","https://github.com/baserow/baserow/issues/6576",false]],"story":"As a field worker, I want to be asked only for fields I can see, so that I can send the form.","acceptance":["Given a required field that is hidden, when I submit, then it does not stop me.","Given a hidden field that becomes visible, when I leave it empty, then I am asked for it.","Given a rule based on a linked record, when the record changes, then the field shows or hides at once."],"edge_cases":["A field inside a hidden section","A field hidden when the page opens","An answer typed before the field was hidden"],"measure":"Submit attempts that fail on a field not on screen"},{"key":"speed","name":"Slow or frozen with a lot of data","people":16,"products":3,"waiting":0.2941,"unmet":0.004287,"effort":8,"sure":0.0035,"said":[["NocoDB","🐛 Bug: Searching in linked records is very slow and unreliable","https://github.com/nocodb/nocodb/issues/14232",true],["NocoDB","🐛 Bug: page loads can take 20 seconds or more","https://github.com/nocodb/nocodb/issues/12680",true],["NocoBase","插件管理器查询插件列表信息N+1性能问题","https://github.com/nocobase/nocobase/issues/8270",true],["NocoBase","[Bug]: V2 table freezes after an inline date edit with ~100 rows; invalidateFlowCache dominates CPU time","https://github.com/nocobase/nocobase/issues/11054",true],["NocoBase","[v2] View popups leak memory in the browser: each open/close makes the next popup open slower until page reload","https://github.com/nocobase/nocobase/issues/11559",true],["NocoDB","🐛 Bug: Knex Timeout acquiring a connection","https://github.com/nocodb/nocodb/issues/13150",false]],"story":"As an office user, I want big lists to open quickly, so that growth does not slow my team down.","acceptance":["Given 50,000 records, when a list opens, then the first rows show within two seconds.","Given a list with linked columns, when it opens, then it takes no more than twice as long as one without.","Given a page left open all day, when I return, then it still responds."],"edge_cases":["Searching inside a linked list","Many people opening the app at the same time","A slow outside database"],"measure":"Time until the first rows show, for the slowest one in twenty"}],"funnel":{"customer":987,"known staff":829,"contributes code":786,"reports too often":230,"internal task":4,"bot":1}};
+const $=s=>document.querySelector(s),P=Object.fromEntries(D.problems.map(p=>[p.key,p]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pct=v=>Math.round(v*100)+'%';
+const total=D.problems.reduce((s,p)=>s+p.unmet,0),SIZES=[1,2,3,5,8,13];
+const fixed=new Set(),found=new Set();let planned=false,timers={};
+const spent=()=>[...fixed].reduce((s,k)=>s+P[k].effort,0),worth=set=>[...set].reduce((s,k)=>s+P[k].unmet,0)/total;
+
+/* ---- the planner: same rule as rank.py ---- */
+function plan(){
+  const n=D.points,best=Array(n+1).fill(0),took=[],list=D.problems;
+  list.forEach((p,i)=>{took[i]=Array(n+1).fill(false);
+    for(let c=n;c>=p.effort;c--)if(best[c-p.effort]+p.unmet>best[c]){best[c]=best[c-p.effort]+p.unmet;took[i][c]=true}});
+  const out=new Set();let c=n;
+  for(let i=list.length-1;i>=0;i--)if(took[i][c]){out.add(list[i].key);c-=list[i].effort}
+  return out;
+}
+
+/* ---- the phone app ---- */
+const WORDS={
+ en:['Site visit','Customer','Visit date','Photo','Note','Send form','Visits'],
+ hi:['साइट विज़िट','ग्राहक','विज़िट की तारीख','फ़ोटो','नोट','फ़ॉर्म भेजें','विज़िट सूची'],
+ ar:['زيارة الموقع','العميل','تاريخ الزيارة','صورة','ملاحظة','إرسال النموذج','الزيارات'],
+ fr:['Visite de contrôle','Société','Date prévue','Photo jointe à la fiche','Détail','Envoyer à l’équipe','Visites terminées']};
+const LANG={en:'English',hi:'हिन्दी',ar:'العربية',fr:'Français'};
+const START=()=>({lang:'en',who:'',upd:'',cust:'',day:0,photo:'',note:'',noteOut:'',paste:'',send:'',draft:'',filter:false,load:'',imp:'',exp:'',alert:'',crash:false,extra:[]});
+let ui=START();
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const VISITS=[['Asha Traders','open'],['Lotus Clinic','done'],['Metro Depot','open'],['Hill School','done']];
+const w=i=>{const s=WORDS[ui.lang][i];return fixed.has('typing')||ui.lang==='en'?s:s.replace(/[^\x00-\x7f]/g,ui.lang==='fr'?'\ufffd':'□')};
+const ok=k=>fixed.has(k),out=(html,bad)=>`<div class="out ${bad?'bad':'good'}">${html}</div>`;
+const act=(k,a,t,main)=>`<button class="act${main?' main':''}" data-k="${k}" data-a="${a}">${t}</button>`;
+const SITE='<svg viewBox="0 0 64 48" width="64" height="48" aria-label="Photo of a building site"><path fill="#9fc6ee" d="M0 0h64v48H0z"/><path fill="#d9b382" d="M0 38h64v10H0z"/><path fill="#5b6680" d="M10 16h20v22H10z"/><path fill="#ffd84d" d="M14 20h4v5h-4zm8 0h4v5h-4zm-8 9h4v5h-4zm8 0h4v5h-4zM44 6h3v32h-3zM34 8h24v3H34z"/><path stroke="#1b2240" d="M55 11v12"/></svg>';
+const BLOCK={
+ links:()=>`<label for="cust">${w(1)}</label><select id="cust" data-k="links" data-a="cust"><option value="">Choose…</option>${VISITS.map(v=>`<option ${ui.cust===v[0]?'selected':''} value="${v[0]}">${v[0]}</option>`).join('')}</select>`+(ui.cust?out(ok('links')?'Linked: '+ui.cust:'Linked: [object Object]',!ok('links')):''),
+ dates:()=>{const real=ui.day?(ok('dates')?ui.day:ui.day-1):0;return `<div class="lab">${w(2)}</div><div class="days">${DAYS.map((d,i)=>{const n=i+10;return `<button data-k="dates" data-a="day" data-v="${n}" class="${real===n?'on':''}${ui.day===n&&real!==n?' asked':''}" aria-pressed="${real===n}">${d}<b>${n}</b></button>`}).join('')}</div>`+(ui.day?out(real===ui.day?`Saved: ${real} March`:`You tapped ${ui.day}. Saved: ${real} March`,real!==ui.day):'')},
+ files:()=>`<div class="lab">${w(3)}</div><div class="row"><div class="pic">${ui.photo?(ok('files')?SITE:'<span class="bad">✕ image</span>'):'empty'}</div>${act('files','photo','Add photo')}</div>`+(ui.photo?out(ok('files')?'Uploaded, opens for everyone':'Uploaded. Cannot be opened',!ok('files')):''),
+ undo:()=>`<label for="note">${w(4)}</label><input id="note" data-k="undo" data-a="note" autocomplete="off" placeholder="Type something" value="${esc(ui.note)}">`+(ui.noteOut?out(ui.noteOut,!ok('undo')):''),
+ copies:()=>`<div class="lab">Refund, copied from a sheet: <bdi dir="ltr">−1,250</bdi></div><div class="row">${act('copies','paste','Paste')}<b dir="ltr">${ui.paste}</b></div>`+(ui.paste?out(ok('copies')?'Same as the sheet':'The minus sign is gone',!ok('copies')):''),
+ silent:()=>`<div class="row">${act('silent','draft','Save draft')}<span>${ui.draft}</span></div>`,
+ conditions:()=>act('conditions','send',w(5),true)+(ui.send?out(ui.send,!ok('conditions')):''),
+ phones:()=>`<div class="lab">Contact</div>`+(ok('phones')?act('phones','call','Call the site office',true):`<button class="act wide" data-k="phones" data-a="call">Call the site office</button>`)+(ui.call?out(ok('phones')?'Calling…':'The button runs off the screen',!ok('phones')):''),
+ filters:()=>{let rows=[...VISITS,...ui.extra];if(ui.filter)rows=ok('filters')?rows.filter(r=>r[1]==='open'):rows.filter((r,i)=>i!==2);
+   return `<div class="row"><button class="act" data-k="filters" data-a="filter" aria-pressed="${ui.filter}">${ui.filter?'✓ ':''}Open only</button></div><ul class="visits">${rows.map(r=>`<li><span>${r[0]}</span><span class="st ${r[1]}">${r[1]}</span></li>`).join('')}</ul>`+(ui.filter?out(ok('filters')?'Every open visit, nothing else':'Done visits still show. Metro Depot is missing',!ok('filters')):'')},
+ permissions:()=>ok('permissions')?`<span class="good">Other teams' records are hidden from you</span>`:`<button class="act" data-k="permissions" data-a="peek">Salary review: Meera</button>`+(ui.peek?out('You are a field worker. You should not see this',true):''),
+ speed:()=>`<div class="row">${act('speed','load','Load all 50,000')}<span>${ui.load}</span></div>`,
+ imports:()=>`<div class="row">${act('imports','imp','Import 6 rows')}</div>`+(ui.imp?out(ok('imports')?'6 of 6 rows came in':'2 rows came in. No word about the other 4',!ok('imports')):''),
+ exports:()=>`<div class="row">${act('exports','exp','Export 4 rows')}</div>`+(ui.exp?`<div class="sheet">${(ok('exports')?VISITS:[0,1,1,3].map(i=>VISITS[i])).map((v,i)=>i===2&&!ok('exports')?`<span class="bad">${v.join(',')}</span>`:v.join(',')).join('\n')}</div>`+out(ok('exports')?'File matches the screen':'One row twice, one row missing',!ok('exports')):''),
+ alerts:()=>`<div class="row">${act('alerts','alert','Tell the manager')}<span>${ui.alert}</span></div>`,
+};
+const slot=(k,cls='b')=>`<div class="${cls}${k==='phones'?' over':''} ${ok(k)?'fixed':found.has(k)?'found':''}" data-b="${k}">${BLOCK[k]()}<i class="plaster"></i></div>`;
+const inBar=(k,html)=>`<div class="slot ${ok(k)?'fixed':found.has(k)?'found':''}">${html}</div>`;
+function phone(){
+  const s=$('#screen'),a=document.activeElement,keep=a&&s.contains(a)?[a.id,a.dataset.k,a.dataset.a,a.dataset.v,a.selectionStart]:null,y=s.scrollTop;
+  const rtl=ui.lang==='ar'&&ok('typing');
+  s.innerHTML=`<div class="bar"><div class="toprow"><h2 ${rtl?'dir="rtl"':''}>${w(0)}</h2>${inBar('signin',`<button class="chip" data-k="signin" data-a="sign">${ui.who||'Sign in'}</button>`)}</div>
+  <div style="margin-top:7px">${inBar('typing',`<div class="langs">${Object.keys(LANG).map(l=>`<button data-k="typing" data-a="lang" data-v="${l}" lang="${l}" aria-pressed="${ui.lang===l}">${LANG[l]}</button>`).join('')}</div>`)}</div>
+  <div style="margin-top:8px">${inBar('updates',`<div class="toprow"><span>${ui.upd||'Version 3.1 is ready'}</span><button class="chip" data-k="updates" data-a="upd">Update</button></div>`)}</div></div>
+  <div class="body" ${rtl?'dir="rtl"':''}>${['links','dates','files','undo','copies','silent','conditions'].map(k=>slot(k)).join('')}
+  <h2 class="sec">${w(6)}</h2>${['filters','permissions','speed','imports','exports','alerts','phones'].map(k=>slot(k)).join('')}</div>
+  ${ui.crash?'<div class="crash"><p class="big">:(</p><code>Cannot read properties of undefined</code><p>The update broke the app. Rolling back…</p></div>':''}`;
+  s.scrollTop=y;
+  if(keep){const q=keep[0]?'#'+keep[0]:`[data-k="${keep[1]}"][data-a="${keep[2]}"]${keep[3]?`[data-v="${keep[3]}"]`:''}`,el=s.querySelector(q);if(el){el.focus({preventScroll:true});if(keep[4]!=null&&el.setSelectionRange)el.setSelectionRange(keep[4],keep[4])}}
+  $('#tally').textContent=fixed.size?`${fixed.size} healed, ${17-fixed.size} still broken.`:found.size===17?'You found all 17 faults.':found.size?`${found.size} of 17 faults found. Keep tapping.`:'Tap and scroll the app. 17 things are wrong with it.';
+}
+const later=(k,ms,f)=>{clearTimeout(timers[k]);timers[k]=setTimeout(()=>{f();phone()},ms)};
+function hit(k){if(!ok(k)&&!found.has(k)){found.add(k);tickets()}}
+const DO={
+ lang(v){ui.lang=v;if(v!=='en')hit('typing')},
+ sign(){if(ok('signin')){ui.who=ui.who==='Hi, Meera'?'':'Hi, Meera';return}ui.who='Signing in…';later('signin',900,()=>{if(ok('signin')){ui.who='Hi, Meera';return}ui.who='Unauthorized';hit('signin');later('signin',1800,()=>{ui.who=''})})},
+ upd(){if(ok('updates')){ui.upd='Updated. Nothing broke';return}ui.crash=true;hit('updates');later('updates',2400,()=>{ui.crash=false;ui.upd='Back on version 3.0'})},
+ cust(v){ui.cust=v;if(v)hit('links')},
+ day(v){ui.day=+v;hit('dates')},
+ photo(){ui.photo='x';hit('files')},
+ note(v){ui.note=v;ui.noteOut=ok('undo')&&v?'Kept':'';if(!ok('undo')&&v)later('undo',1500,()=>{if(ok('undo'))return;ui.note='';ui.noteOut='Your note is gone';hit('undo')})},
+ paste(){ui.paste=ok('copies')?'−1,250':'1,250';hit('copies')},
+ draft(){const real=ok('silent');ui.draft='<b class="good">Saved ✓</b>';if(real){if(!ui.extra.length)ui.extra.push(['Your draft','open']);ui.draft='<b class="good">Saved ✓ and in the list below</b>'}else later('silent',1100,()=>{if(ok('silent'))return;ui.draft='<b class="bad">“Saved”, but it is not in the list</b>';hit('silent')})},
+ send(){ui.send=ok('conditions')?'Sent':'“Reason for delay” is required. Where is that field?';hit('conditions')},
+ call(){ui.call=true;hit('phones')},
+ filter(){ui.filter=!ui.filter;if(ui.filter)hit('filters')},
+ peek(){ui.peek=true;hit('permissions')},
+ load(){if(ok('speed')){ui.load='<b class="good">Loaded in 1 second</b>';return}ui.load='<span class="spin"></span> Loading…';later('speed',2600,()=>{if(ok('speed')){ui.load='';return}ui.load='<b class="bad">Timed out at 9,214</b>';hit('speed')})},
+ imp(){ui.imp='x';hit('imports')},
+ exp(){ui.exp='x';hit('exports')},
+ alert(){ui.alert='Sent';later('alerts',1000,()=>{ui.alert=ok('alerts')?'<b class="good">Seen by the manager</b>':'<b class="bad">The manager got nothing</b>';hit('alerts')})},
+};
+$('#screen').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b){DO[b.dataset.a](b.dataset.v);phone()}});
+$('#screen').addEventListener('change',e=>{if(e.target.dataset.a==='cust'){DO.cust(e.target.value);phone()}});
+$('#screen').addEventListener('input',e=>{if(e.target.dataset.a==='note'){DO.note(e.target.value);phone()}});
+
+/* ---- the sprint board ---- */
+function board(){
+  const left=D.points-spent(),mine=worth(fixed),best=plan(),top=worth(best);
+  $('#left').textContent=`${left} of ${D.points} points left`;
+  $('#cleared').textContent=`Your sprint clears ${pct(mine)} of the unmet need`;
+  const cells=[];[...fixed].forEach(k=>{for(let i=0;i<P[k].effort;i++)cells.push(`<i class="on${i===0&&cells.length?' first':''}"></i>`)});
+  while(cells.length<D.points)cells.push('<i></i>');
+  $('#pts').style.setProperty('--n',D.points);$('#pts').innerHTML=cells.join('');
+  const same=best.size===fixed.size&&[...best].every(k=>fixed.has(k));
+  $('#verdict').textContent=!fixed.size?'Pick what to fix. The phone heals as you go.':same?`This is the planner's sprint: no other set of fixes clears more.`:left<3||planned?`The planner's sprint clears ${pct(top)}. ${mine>top-.005?'Yours is just as good.':'Yours clears '+pct(mine)+'.'}`:'The phone heals as you go.';
+}
+function tickets(){
+  const a=document.activeElement,mark=a?.dataset?.t?[a.dataset.t,a.className]:null,left=D.points-spent();
+  $('#tickets').innerHTML=[...D.problems].sort((x,y)=>y.people-x.people).map(p=>{const on=fixed.has(p.key),no=!on&&p.effort>left;
+    return `<li class="t ${on?'in':found.has(p.key)?'found':''}"><button class="open" data-t="${p.key}"><h3>${esc(p.name)}</h3><small>${p.people} customers, ${p.products} products</small><small>${pct(p.waiting)} of reports not fixed in ${D.days} days</small></button>
+    <div class="foot"><span class="pips">${p.effort} points</span><button class="fix" data-t="${p.key}" aria-pressed="${on}" aria-disabled="${no}" aria-label="${on?'Take out':'Fix'}: ${esc(p.name)}">${on?'Take out':no?'No room':'Fix it'}</button></div></li>`}).join('');
+  if(mark)$('#tickets').querySelector(`.${mark[1].split(' ')[0]}[data-t="${mark[0]}"]`)?.focus({preventScroll:true});
+}
+function wipe(k){clearTimeout(timers[k]);const s=START(),m={links:['cust'],dates:['day'],files:['photo'],undo:['note','noteOut'],copies:['paste'],silent:['draft','extra'],conditions:['send'],phones:['call'],permissions:['peek'],speed:['load'],imports:['imp'],exports:['exp'],alerts:['alert'],signin:['who'],updates:['upd','crash']}[k]||[];m.forEach(x=>ui[x]=s[x])}
+/* after a fix, replay the same tap so the healed result shows at once */
+const REPLAY={typing:()=>{if(ui.lang==='en')ui.lang='hi'},signin:()=>DO.sign(),updates:()=>DO.upd(),links:()=>DO.cust('Asha Traders'),dates:()=>DO.day(14),files:()=>DO.photo(),undo:()=>{ui.note='Gate is locked';ui.noteOut='Kept'},copies:()=>DO.paste(),silent:()=>DO.draft(),conditions:()=>DO.send(),phones:()=>{},filters:()=>{ui.filter=true},permissions:()=>{},speed:()=>DO.load(),imports:()=>DO.imp(),exports:()=>DO.exp(),alerts:()=>DO.alert()};
+const all=()=>{phone();board();tickets()};
+function toggle(k,show=true){
+  if(fixed.has(k)){fixed.delete(k);wipe(k);all();return}
+  if(P[k].effort>D.points-spent())return;
+  wipe(k);fixed.add(k);REPLAY[k]();all();
+  if(show){const s=$('#screen'),b=s.querySelector(`[data-b="${k}"]`);s.scrollTo({top:b?Math.max(0,b.offsetTop-210):0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+}
+$('#tickets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.contains('fix')?toggle(b.dataset.t):story(b.dataset.t)});
+$('#planner').onclick=()=>{planned=true;[...fixed].forEach(k=>{fixed.delete(k);wipe(k)});plan().forEach(k=>toggle(k,false));$('#screen').scrollTop=0};
+$('#clear').onclick=()=>{Object.values(timers).forEach(clearTimeout);fixed.clear();found.clear();planned=false;ui=START();all();$('#screen').scrollTop=0};
+
+/* ---- one ticket, opened ---- */
+const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function story(k){
+  const p=P[k],d=$('#dlg');
+  d.innerHTML=`<div class="d"><button class="x" aria-label="Close">✕</button><h2 id="dname">${esc(p.name)}</h2>
+  <p>${esc(p.story)}</p>
+  <h3>What customers wrote</h3><ul class="said">${p.said.map(s=>`<li><a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[1])}</a><span>${esc(s[0])}, ${s[3]?`not fixed in ${D.days} days`:`fixed within ${D.days} days, or a repeat`}</span></li>`).join('')}</ul>
+  <h3>Done when</h3>${list(p.acceptance)}<h3>Edge cases to test</h3>${list(p.edge_cases)}<h3>How we will know it worked</h3><p style="margin:0">${esc(p.measure)}</p>
+  <h3>Effort</h3><div class="step"><button data-s="-1" aria-label="Fewer points">−</button><b id="eff">${p.effort} points</b><button data-s="1" aria-label="More points">+</button><span>A guess. The planner uses your number.</span></div>
+  <p>Across 2,000 repeats with other guesses and other customers, this made the sprint ${pct(p.sure)} of the time.</p></div>`;
+  d.onclick=e=>{if(e.target===d||e.target.closest('.x'))return d.close();
+    const s=e.target.closest('[data-s]');if(!s)return;const i=SIZES.indexOf(p.effort)+ +s.dataset.s;if(i<0||i>=SIZES.length)return;
+    p.effort=SIZES[i];if(fixed.has(k)&&spent()>D.points){fixed.delete(k);wipe(k)}$('#eff').textContent=p.effort+' points';all()};
+  d.showModal();d.scrollTop=0;
+}
+
+const F=D.funnel,year=Object.values(F).reduce((a,b)=>a+b,0),max=Math.max(...Object.values(F));
+$('#lead').textContent=`Every fault here is one that customers of six real no-code tools reported this year. Tap the phone to find them. Then choose what to fix with ${D.points} points of work.`;
+$('#how1').innerHTML=`Six no-code tools received ${year.toLocaleString('en-IN')} public reports in a year. Only <b>${F.customer.toLocaleString('en-IN')}</b> look like they came from customers.`;
+$('#days').textContent=D.days;
+$('#who').innerHTML=Object.entries(F).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="${k==='customer'?'me':''}"><span>${k[0].toUpperCase()+k.slice(1)}</span><span><i style="width:${Math.max(2,v/max*70)}%"></i>${v}</span></div>`).join('');
+all();
+</script>
+</body>
+</html>

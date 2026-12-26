@@ -6,11 +6,15 @@
 
 Real feedback, sorted, ranked and turned into user stories a team can start on.
 
-### [▶ Try it live](https://harshpaswanpro.github.io/no-code-feedback-desk/)
+### [▶ Start the sprint](https://harshpaswanpro.github.io/no-code-feedback-desk/) · [Open the full desk](https://harshpaswanpro.github.io/no-code-feedback-desk/tool/)
 
-[![Finding faults in the broken app, then fixing them](assets/phone.gif)](https://harshpaswanpro.github.io/no-code-feedback-desk/)
+[![A giant phone on a building site, with tiny workers who repair its app](assets/site.jpg)](https://harshpaswanpro.github.io/no-code-feedback-desk/)
 
-The phone app on the page is broken in 17 ways, all of them reported by real customers. Tap it to find the faults. Then spend 21 points of work and watch it heal. The page is one file, [`docs/index.html`](docs/index.html), so it also works offline.
+Eight faults on a giant phone, and 21 points of work. Tiny workers fix what you choose. The numbers come from the full tool behind it:
+
+[![Finding faults in the broken app, then fixing them](assets/phone.gif)](https://harshpaswanpro.github.io/no-code-feedback-desk/tool/)
+
+The phone app on the page is broken in 17 ways, all of them reported by real customers. Tap it to find the faults. Then spend 21 points of work and watch it heal. The full tool is one file, [`docs/tool/index.html`](docs/tool/index.html), so it also works offline.
 
 ## The answer
 
@@ -115,3 +119,7 @@ Reports come from the public GitHub pages of the six products. Details are in [`
 An independent project, not connected to these products or to any other no-code company.
 
 **[See all my projects](https://harshpaswanpro.github.io/)** in one room.
+
+## The 3D place
+
+The entrance page is written with three.js. Its code is in `web/`. Build it with `npm install && npm run build`.
